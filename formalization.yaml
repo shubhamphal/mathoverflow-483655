@@ -1,0 +1,340 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-483655"
+  description: >-
+    Lean 4 formalization determining the maximum number of pairwise disjoint (and interior-disjoint
+    or externally touching) convex bodies of constant width 1 meeting a common convex body of
+    constant width 1 in dimensions 1 and 2, together with an explicit 20-body construction in
+    dimension 3 and general exponential upper and lower bounds in all dimensions d >= 2 for
+    MathOverflow question 483655.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.MG"
+  msc2020:
+    - "52A10"
+    - "52A20"
+    - "52C17"
+    - "52A40"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: >-
+      Disjoint Touching Bodies of Constant Width: Exact Planar Classification and High-Dimensional
+      Exponential Bounds
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    year: 2026
+    relationship: "other"
+    author_endorsement: "participated"
+    notes: >-
+      Complete proof and exposition included in paper/mathoverflow_483655.tex and
+      paper/mathoverflow_483655.pdf.
+  - id: "mo-483655"
+    type: "forum"
+    title: "Disjoint touching bodies of constant width"
+    authors:
+      - "Gumby"
+    year: 2024
+    url: "https://mathoverflow.net/questions/483655"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      MathOverflow question 483655 (asked December 5, 2024), asking for the maximum cardinality n
+      of pairwise disjoint bodies F_1, ..., F_n of constant width 1 in R^d that each intersect a
+      common body F of constant width 1 in R^d.
+  - id: "hortobagyi-1976"
+    type: "journal-article"
+    title: >-
+      Ueber die Anzahl der Scheiben konstanter Breite, die eine gegebene Scheibe konstanter Breite
+      beruehren
+    authors:
+      - "I. Hortobagyi"
+    year: 1976
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Ann. Univ. Sci. Budapest. Eotvos Sect. Math. 19 (1976), 45-48 (1977), Satz, p. 45: proves the
+      non-congruent planar exterior upper bound N_F^{ext}(2) <= 7 (sharpening J. Schopp, 1970),
+      recovered here as a corollary of N^{int}(2) <= 8 and complemented by the matching universal
+      strict exterior lower bound N_F^{ext,strict}(2) >= 7 for every F in W_2.
+  - id: "kabatianskii-levenshtein-1978"
+    type: "journal-article"
+    title: "Bounds for packings on a sphere and in space"
+    authors:
+      - "G. A. Kabatianskii"
+      - "V. I. Levenshtein"
+    year: 1978
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Problemy Peredachi Informatsii 14 (1978), no. 1, 3-25: establishes the asymptotic Euclidean
+      sphere kissing-number upper bound K(d) <= 2^{(0.4014... + o(1)) d}, exceeded in exponential
+      base by our revolved Reuleaux lower bound N(d) >= (11 / 8)^(d - 1) / sqrt(d).
+
+status:
+  scope: >-
+    Complete axiom-free proof of the exact one-dimensional and two-dimensional touching numbers
+    N(1) = N_F(1) = 2, N^{int}(1) = 3, N(2) = N^{int}(2) = N_F(2) = 8 for every planar body F of
+    constant width 1 (realized by 8 strictly disjoint congruent Reuleaux triangles, and also
+    symmetrically around the regular Reuleaux heptagon), and the universal planar exterior
+    dichotomy N_F^{ext}(2) = N_F^{ext,strict}(2) = 7 (with the upper bound due to I. Hortobagyi,
+    1976, sharpening J. Schopp, 1970, and contrasted with the 5, 6, 7 maxima for unit-diameter
+    Euclidean disks), together with first-principles Jung and Jung-Blaschke theorems, the general
+    upper bound N(d) <= N^{int}(d) <= ((1 + R_d) / (1 - R_d))^d < (3 + 2 * sqrt(2))^d for all
+    d >= 1, revolved Reuleaux lower bounds N(d) >= (11 / 8)^(d - 1) / sqrt(d) and
+    N_F^{ext,strict}(d) >= (7 / 6)^(d - 1) / sqrt(d) for all d >= 2, and an explicit 20-point
+    spherical-code construction giving N(3) >= 20. Exact values of N(d) for d >= 3 and the exact
+    exponential growth rate lim N(d)^(1/d) remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from MathOverflow question 483655 by Gumby; formalized from first
+        principles without sorry, decide tactic, native_decide, heartbeat overrides, or custom
+        axioms, and audited independently.
+  spend_usd: "not tracked"
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Mathoverflow483655.lean and prepared
+    paper/mathoverflow_483655.tex.
+
+fidelity:
+  divergences: >-
+    None in definitions or in dimensions d = 1 and d = 2: bodies of constant width 1 are defined
+    directly as nonempty compact convex subsets of EuclideanSpace R (Fin d) whose orthogonal
+    projection onto every unit vector has Metric.diam equal to 1, and admissibility uses pairwise
+    Set.Disjoint and nonempty intersection with F, with finiteness of all admissible count sets
+    proved so that sSup equals the finite maximum. For d >= 3, where exact values of N(d) remain
+    open, we formalize explicit exponential upper and lower bounds in all dimensions d >= 2 and the
+    three-dimensional lower bound N(3) >= 20.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently checked against Challenge.lean using lean4export and comparator, audited with
+    leanchecker, and built with warningAsError and the Mathlib standard linter set enabled.
+
+alignment:
+  definitions:
+    - source: "Section 1.1 (Constant-width-1 convex bodies)"
+      lean: "Mathoverflow483655.IsConstantWidthOne"
+      module: "Mathoverflow483655"
+      note: >-
+        Nonempty compact convex subset of R^d whose projection onto every unit vector has diameter 1.
+    - source: "Section 1.1 (Disjoint, interior-disjoint, and exterior touching configurations)"
+      lean: "Mathoverflow483655.IsDisjointTouching"
+      module: "Mathoverflow483655"
+      note: >-
+        Pairwise disjoint constant-width-1 bodies each intersecting F, with companions
+        IsInteriorDisjointTouching, IsExteriorTouching, IsStrictExteriorTouching, and AreCongruent.
+    - source: "Equations (1.2)-(1.6) (Extremal touching numbers)"
+      lean: "Mathoverflow483655.maxDisjointTouching"
+      module: "Mathoverflow483655"
+      note: >-
+        Maximum count N(d), with companions maxDisjointTouchingOf, maxInteriorDisjointTouching,
+        maxExteriorTouchingOf, and maxStrictExteriorTouchingOf.
+    - source: "Equations (1.8), (4.2), (5.1), (5.2) (Jung radius and Reuleaux bodies)"
+      lean: "Mathoverflow483655.revolvedReuleaux"
+      module: "Mathoverflow483655"
+      note: >-
+        d-dimensional revolved Reuleaux body, with companions jungRadius, reuleauxTriangle, and
+        reuleauxPolygon.
+  statements:
+    - source: "Proposition 2.1 (Support-function criterion)"
+      lean: "Mathoverflow483655.isConstantWidthOne_iff_support"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Equivalence of constant width 1 with sSup - sInf = 1 on every unit-direction projection.
+    - source: "Proposition 2.1 (Constant width of unit-diameter Euclidean balls)"
+      lean: "Mathoverflow483655.isConstantWidthOne_closedBall"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Every closed Euclidean ball of radius 1/2 in R^d has constant width 1.
+    - source: "Theorem 2.3 (Jung enclosing-ball theorem)"
+      lean: "Mathoverflow483655.jung_enclosing_ball"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Every nonempty bounded subset of R^d of diameter at most 1 lies in a closed ball of radius R_d.
+    - source: "Lemma 2.4 and Corollary 2.5 (Jung-Blaschke inradius and concentric annulus)"
+      lean: "Mathoverflow483655.constantWidthOne_inradius_ge"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Every constant-width-1 body in R^d (d >= 1) satisfies B(c, r) <= K <= B(c, 1 - r) with
+        1 - R_d <= r <= 1/2.
+    - source: "Lemma 2.2 and Corollary 2.5 (Unit diameter and nonempty interior)"
+      lean: "Mathoverflow483655.isConstantWidthOne_diam_and_interior"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Every constant-width-1 body in R^d (d >= 1) has diameter 1 and nonempty interior.
+    - source: "Theorem 1.1 (One-dimensional constant-width classification)"
+      lean: "Mathoverflow483655.isConstantWidthOne_one_iff"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Constant-width-1 bodies in R^1 are precisely the closed intervals [a, a + 1].
+    - source: "Theorem 1.1 (Exact fixed-center maximum N_F(1) = 2)"
+      lean: "Mathoverflow483655.maxDisjointTouchingOf_one"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For every constant-width-1 body F in R^1, maxDisjointTouchingOf 1 F = 2.
+    - source: "Theorem 1.1 (Exact global maximum N(1) = 2)"
+      lean: "Mathoverflow483655.maxDisjointTouching_one"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        The one-dimensional disjoint touching number is N(1) = 2.
+    - source: "Theorem 1.1 (Exact interior-disjoint maximum N^{int}(1) = 3)"
+      lean: "Mathoverflow483655.maxInteriorDisjointTouching_one"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        The one-dimensional interior-disjoint touching number is N^{int}(1) = 3.
+    - source: "Theorem 1.4(1) (Nonemptiness and finiteness of admissible counts)"
+      lean: "Mathoverflow483655.admissibleCounts_bddAbove"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Both admissibleCounts d and interiorAdmissibleCounts d are nonempty and bounded above for d >= 1.
+    - source: "Theorem 1.4(1) (All-dimensional volume packing upper bound)"
+      lean: "Mathoverflow483655.maxDisjointTouching_le_exp"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        N(d) <= N^{int}(d) <= ((1 + R_d)/(1 - R_d))^d < (3 + 2 * sqrt(2))^d for all d >= 1.
+    - source: "Proposition 4.1 (Constant width and congruence of revolved Reuleaux bodies)"
+      lean: "Mathoverflow483655.isConstantWidthOne_revolvedReuleaux"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For all d >= 2 and unit u, revolvedReuleaux d u has constant width 1 and is congruent across axes.
+    - source: "Theorem 1.4(2) (Exponential lower bound (11/8)^(d-1) / sqrt(d))"
+      lean: "Mathoverflow483655.maxDisjointTouching_ge_exp"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For all d >= 2, both N_{B(0,1/2)}^{ext,strict}(d) and N(d) are at least (11/8)^(d-1)/sqrt(d).
+    - source: "Theorem 1.4(3) (Universal exponential lower bound (7/6)^(d-1) / sqrt(d))"
+      lean: "Mathoverflow483655.maxStrictExteriorTouchingOf_ge_exp"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For all d >= 2 and every F in W_d, N_F^{ext,strict}(d) and N_F(d) are at least (7/6)^(d-1)/sqrt(d).
+    - source: "Theorem 1.4(4) (Three-dimensional lower bound N(3) >= 20)"
+      lean: "Mathoverflow483655.maxDisjointTouching_three_ge_twenty"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Explicit 20-point spherical code giving 20 <= N_{B(0,1/2)}^{ext,strict}(3) <= N(3).
+    - source: "Section 5.1 (Constant width of the standard Reuleaux triangle)"
+      lean: "Mathoverflow483655.isConstantWidthOne_reuleauxTriangle"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        The standard planar Reuleaux triangle has constant width 1.
+    - source: "Proposition 5.1 (Constant width of regular Reuleaux (2m+1)-gons)"
+      lean: "Mathoverflow483655.isConstantWidthOne_reuleauxPolygon"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For every m >= 1, the regular Reuleaux (2m + 1)-gon has constant width 1.
+    - source: "Proposition 5.2 (Symmetric 8-body realization around the Reuleaux heptagon)"
+      lean: "Mathoverflow483655.reuleauxHeptagon_eight_disjointTouching"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        B(0, 1/2) and 7 congruent radial Reuleaux triangles are pairwise disjoint and meet the Reuleaux heptagon.
+    - source: "Proposition 5.3 (Universal 7 strict exterior Reuleaux triangles in R^2)"
+      lean: "Mathoverflow483655.universal_seven_strictExterior_reuleaux"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Every planar constant-width-1 body is touched externally by 7 strictly disjoint congruent Reuleaux triangles.
+    - source: "Proposition 1.3 (Exact planar unit-disk touching hierarchy 5, 6, 7)"
+      lean: "Mathoverflow483655.euclideanDisk_touching_bounds"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Unit-diameter disks meeting B(0, 1/2) have exact maxima 5 (strict), 6 (exterior), and 7 (interior-disjoint).
+    - source: "Theorem 6.2 (Universal 8 strictly disjoint congruent Reuleaux triangles in R^2)"
+      lean: "Mathoverflow483655.universal_eight_congruent_reuleaux_touching"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Every planar constant-width-1 body is intersected by 8 strictly disjoint congruent Reuleaux triangles.
+    - source: "Theorem 1.2(1) and Theorem 7.3 (Sharp planar upper bound n <= 8)"
+      lean: "Mathoverflow483655.planar_interiorDisjoint_le_eight"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        At most 8 pairwise interior-disjoint planar constant-width-1 bodies can meet any set of diameter at most 1.
+    - source: "Theorem 1.2(2) (Exact planar maximum N(2) = 8)"
+      lean: "Mathoverflow483655.maxDisjointTouching_two"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        The planar disjoint touching number is N(2) = 8.
+    - source: "Theorem 1.2(2) (Exact planar interior-disjoint maximum N^{int}(2) = 8)"
+      lean: "Mathoverflow483655.maxInteriorDisjointTouching_two"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        The planar interior-disjoint touching number is N^{int}(2) = 8.
+    - source: "Theorem 1.2(2) (Universal fixed-center planar maximum N_F(2) = 8)"
+      lean: "Mathoverflow483655.maxDisjointTouchingOf_two"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For every planar constant-width-1 body F, maxDisjointTouchingOf 2 F = 8.
+    - source: "Theorem 1.2(3) (Universal planar exterior maximum N_F^{ext}(2) = 7)"
+      lean: "Mathoverflow483655.maxExteriorTouchingOf_two"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For every F in W_2, N_F^{ext}(2) = 7 (upper bound due to I. Hortobagyi, 1976).
+    - source: "Theorem 1.2(3) (Universal planar strict exterior maximum N_F^{ext,strict}(2) = 7)"
+      lean: "Mathoverflow483655.maxStrictExteriorTouchingOf_two"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        For every F in W_2, maxStrictExteriorTouchingOf 2 F = 7.
+    - source: "Theorems 1.1, 1.2, and 1.4 (Combined summary theorem)"
+      lean: "Mathoverflow483655.disjoint_touching_constant_width_summary"
+      module: "Mathoverflow483655"
+      status: "proved"
+      note: >-
+        Combined statement of the exact d = 1 and d = 2 classifications, N(3) >= 20, and general
+        exponential upper and lower bounds for all d >= 1 and d >= 2.

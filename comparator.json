@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow483655.isConstantWidthOne_iff_support",
+    "Mathoverflow483655.isConstantWidthOne_closedBall",
+    "Mathoverflow483655.jung_enclosing_ball",
+    "Mathoverflow483655.constantWidthOne_inradius_ge",
+    "Mathoverflow483655.isConstantWidthOne_diam_and_interior",
+    "Mathoverflow483655.isConstantWidthOne_one_iff",
+    "Mathoverflow483655.maxDisjointTouchingOf_one",
+    "Mathoverflow483655.maxDisjointTouching_one",
+    "Mathoverflow483655.maxInteriorDisjointTouching_one",
+    "Mathoverflow483655.admissibleCounts_bddAbove",
+    "Mathoverflow483655.maxDisjointTouching_le_exp",
+    "Mathoverflow483655.isConstantWidthOne_revolvedReuleaux",
+    "Mathoverflow483655.maxDisjointTouching_ge_exp",
+    "Mathoverflow483655.maxStrictExteriorTouchingOf_ge_exp",
+    "Mathoverflow483655.maxDisjointTouching_three_ge_twenty",
+    "Mathoverflow483655.isConstantWidthOne_reuleauxTriangle",
+    "Mathoverflow483655.isConstantWidthOne_reuleauxPolygon",
+    "Mathoverflow483655.reuleauxHeptagon_eight_disjointTouching",
+    "Mathoverflow483655.universal_seven_strictExterior_reuleaux",
+    "Mathoverflow483655.euclideanDisk_touching_bounds",
+    "Mathoverflow483655.universal_eight_congruent_reuleaux_touching",
+    "Mathoverflow483655.planar_interiorDisjoint_le_eight",
+    "Mathoverflow483655.maxDisjointTouching_two",
+    "Mathoverflow483655.maxInteriorDisjointTouching_two",
+    "Mathoverflow483655.maxDisjointTouchingOf_two",
+    "Mathoverflow483655.maxExteriorTouchingOf_two",
+    "Mathoverflow483655.maxStrictExteriorTouchingOf_two",
+    "Mathoverflow483655.disjoint_touching_constant_width_summary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

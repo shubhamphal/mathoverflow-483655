@@ -1,0 +1,667 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\leandecl}[1]{\href{https://github.com/shubhamphal/mathoverflow-483655/blob/main/Mathoverflow483655.lean\#L#1}{\texttt{Mathoverflow483655.\allowbreak lean:\allowbreak\#L#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Disjoint Touching Bodies of Constant Width]{Disjoint Touching Bodies of Constant Width:\\Exact Planar Classification and\\High-Dimensional Exponential Bounds}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 52A10, 52A20, 52C17; Secondary 52A40}
+\keywords{Bodies of constant width, touching number, kissing number, Reuleaux triangle, Reuleaux polygon, revolved Reuleaux body, Jung theorem, Blaschke inradius, spherical codes}
+
+\begin{abstract}
+For each dimension $d \ge 1$, let $\mathcal{W}_d$ denote the family of convex bodies of constant width $1$ in $\mathbb{R}^d$, let $N(d)$ denote the maximum number $n$ of pairwise disjoint bodies $F_1, \ldots, F_n \in \mathcal{W}_d$ that all intersect a common body $F \in \mathcal{W}_d$, and for a fixed $F \in \mathcal{W}_d$ let $N_F(d)$ denote the corresponding maximum around $F$; let $N^{\mathrm{int}}(d)$, $N_F^{\mathrm{ext}}(d)$, and $N_F^{\mathrm{ext,strict}}(d)$ denote the interior-disjoint, exterior interior-disjoint, and strict exterior variants, respectively. Answering a question posed by Gumby completely in dimensions $d = 1$ and $d = 2$ and establishing explicit exponential bounds in all dimensions $d \ge 2$, we prove the following results. In dimension $1$, $N(1) = N_F(1) = 2$ for every $F \in \mathcal{W}_1$, whereas $N^{\mathrm{int}}(1) = 3$. In dimension $2$, $N(2) = N^{\mathrm{int}}(2) = 8$, and moreover $N_F(2) = 8$ for every central body $F \in \mathcal{W}_2$, realized in every case by $8$ strictly pairwise disjoint congruent Reuleaux triangles and also, when $F$ is a regular Reuleaux heptagon, by a central disk and $7$ symmetric radial Reuleaux triangles. Restricting to exterior contact in $\mathbb{R}^2$ yields the universal strict dichotomy $N_F^{\mathrm{ext}}(2) = N_F^{\mathrm{ext,strict}}(2) = 7$ for every $F \in \mathcal{W}_2$, recovering the non-congruent exterior upper bound $N_F^{\mathrm{ext}}(2) \le 7$ of I.~Hortob\'agyi (1976, sharpening J.~Schopp, 1970) as an immediate corollary of $N^{\mathrm{int}}(2) \le 8$ and supplying the matching universal strict lower bound; both values strictly dominate the corresponding maxima $5 < 6 < 7$ for unit-diameter Euclidean disks. In general dimension $d \ge 1$, with $R_d = \sqrt{d / (2(d + 1))}$ denoting the Jung circumradius, we establish $N(d) \le N^{\mathrm{int}}(d) \le ((1 + R_d)/(1 - R_d))^d < (3 + 2\sqrt{2})^d$. Conversely, for every $d \ge 2$, placing congruent revolved Reuleaux bodies along spherical codes yields $N(d) \ge N_{B(0, 1/2)}^{\mathrm{ext,strict}}(d) \ge d^{-1/2} (11/8)^{d-1}$, whose exponential base $11/8 = 1.375 = 2^{0.459431\ldots}$ strictly exceeds the Kabatianskii--Levenshtein asymptotic upper-bound base $2^{0.4014\ldots}$ for Euclidean sphere kissing numbers, together with the universal strict exterior bound $N_F^{\mathrm{ext,strict}}(d) \ge d^{-1/2} (7/6)^{d-1}$ for every $F \in \mathcal{W}_d$. In dimension $3$, an explicit $20$-point integer spherical code yields $20 \le N_{B(0, 1/2)}^{\mathrm{ext,strict}}(3) \le N(3) \le N^{\mathrm{int}}(3) \le 71$, contrasting with the Euclidean kissing number $K(3) = 12$. The exact values of $N(d)$ for $d \ge 3$ and the exact exponential growth rate $\lim_{d \to \infty} N(d)^{1/d}$ remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Problem statement and variants}
+
+A nonempty compact convex set $K \subset \mathbb{R}^d$ (equipped with the standard Euclidean inner product $\langle \cdot, \cdot \rangle$ and norm $\|\cdot\|$) is a \emph{body of constant width $1$} if for every unit vector $u \in \mathbb{S}^{d-1} = \{x \in \mathbb{R}^d : \|x\| = 1\}$ the orthogonal projection $\{\langle x, u \rangle : x \in K\} \subset \mathbb{R}$ has diameter $1$. Equivalently, in terms of the support function $h_K(u) := \sup_{x \in K} \langle x, u \rangle$, one has
+\begin{equation}\label{eq:1}
+h_K(u) + h_K(-u) = 1 \qquad \text{for all } u \in \mathbb{S}^{d-1}.
+\end{equation}
+Write $\mathcal{W}_d$ for the class of all bodies of constant width $1$ in $\mathbb{R}^d$ \cite{BF34,MMO19}.
+
+On December 5, 2024, Gumby \cite{Gum24} asked: given $F \in \mathcal{W}_d$ and pairwise disjoint bodies $F_1, \ldots, F_n \in \mathcal{W}_d$ such that $F_i \cap F \ne \varnothing$ for every $1 \le i \le n$, determine the maximum possible cardinality $n$ as a function of the dimension $d$. Two structural features distinguish this configuration problem from the classical Euclidean and Hadwiger--Newton kissing-number problems surveyed in \cite{BMP05,MMO19,Zon98}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The bodies $F, F_1, \ldots, F_n \in \mathcal{W}_d$ are neither required to be Euclidean balls nor required to be mutually congruent or translative copies of a single shape: sharp tapered apices (such as those of Reuleaux triangles and their higher-dimensional bodies of revolution) may point toward $F$ simultaneously.
+\item Each $F_i$ is required to be disjoint from every $F_j$ ($j \ne i$) and to satisfy $F_i \cap F \ne \varnothing$, while no restriction forbids $F_i$ from overlapping the interior $\mathrm{int}(F)$ of the central body $F$; at the same time, $F_i \cap F_j = \varnothing$ is strictly stronger than interior disjointness $\mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing$.
+\end{enumerate}
+
+To capture both phenomena systematically, define for each $d \ge 1$ and $F \in \mathcal{W}_d$ the five extremal quantities
+\begin{align}
+N(d) &:= \sup\bigl\{n \in \mathbb{N} : \exists F, F_1, \ldots, F_n \in \mathcal{W}_d,\ F_i \cap F_j = \varnothing\ (i \ne j),\ F_i \cap F \ne \varnothing\bigr\}, \label{eq:2}\\
+N_F(d) &:= \sup\bigl\{n \in \mathbb{N} : \exists F_1, \ldots, F_n \in \mathcal{W}_d,\ F_i \cap F_j = \varnothing\ (i \ne j),\ F_i \cap F \ne \varnothing\bigr\}, \label{eq:3}\\
+N^{\mathrm{int}}(d) &:= \sup\bigl\{n \in \mathbb{N} : \exists F, F_1, \ldots, F_n \in \mathcal{W}_d,\ \mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing\ (i \ne j),\ F_i \cap F \ne \varnothing\bigr\}, \label{eq:4}\\
+N_F^{\mathrm{ext}}(d) &:= \sup\bigl\{n \in \mathbb{N} : \exists F_1, \ldots, F_n \in \mathcal{W}_d,\ \mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing\ (i \ne j),\notag\\
+&\qquad\qquad F_i \cap F \ne \varnothing,\ \mathrm{int}(F_i) \cap \mathrm{int}(F) = \varnothing\bigr\}, \label{eq:5}\\
+N_F^{\mathrm{ext,strict}}(d) &:= \sup\bigl\{n \in \mathbb{N} : \exists F_1, \ldots, F_n \in \mathcal{W}_d,\ F_i \cap F_j = \varnothing\ (i \ne j),\notag\\
+&\qquad\qquad F_i \cap F \ne \varnothing,\ \mathrm{int}(F_i) \cap \mathrm{int}(F) = \varnothing\bigr\}. \label{eq:6}
+\end{align}
+For every $d \ge 1$ and every $F \in \mathcal{W}_d$, these quantities satisfy the immediate chain of inequalities
+\begin{equation}\label{eq:7}
+N_F^{\mathrm{ext,strict}}(d) \le N_F^{\mathrm{ext}}(d), \quad N_F^{\mathrm{ext,strict}}(d) \le N_F(d) \le N(d) \le N^{\mathrm{int}}(d), \quad N_F^{\mathrm{ext}}(d) + 1 \le N^{\mathrm{int}}(d),
+\end{equation}
+where the final inequality follows by setting $F_0 := F$ and observing that $F_0, F_1, \ldots, F_n \in \mathcal{W}_d$ then have pairwise disjoint interiors and all meet $F$. Write $B(c, \rho) := \{x \in \mathbb{R}^d : \|x - c\| \le \rho\}$ and $B^\circ(c, \rho) := \{x \in \mathbb{R}^d : \|x - c\| < \rho\}$ for closed and open Euclidean balls, and define the Jung circumradius and Jung--Blaschke inradius constants \cite{Bla15,BF34,Jun01,MMO19}
+\begin{equation}\label{eq:8}
+R_d := \sqrt{\frac{d}{2(d + 1)}}, \qquad r_d := 1 - R_d \qquad (d \ge 1).
+\end{equation}
+
+\subsection{Related literature and attribution}
+
+The classical exterior kissing problem for planar convex disks asks for the Newton number of a given $F \subset \mathbb{R}^2$: the maximum number of pairwise non-overlapping congruent copies of $F$ that touch $F$ from outside \cite{BMP05,FT67,Zon98}. After L.~Fejes T\'oth \cite{FT67} studied Newton numbers of general planar disks, J.~Schopp \cite{Scho70} proved in 1970 that the Newton number (with congruent copies) of every planar body $F \in \mathcal{W}_2$ is at most $7$, attained by the Reuleaux triangle. In 1976, I.~Hortob\'agyi \cite[Satz, p.~45]{Hor76} sharpened the result of J.~Schopp \cite{Scho70} to arbitrary non-congruent planar bodies of the same constant width, proving via Barbier's perimeter theorem on parallel bodies that $N_F^{\mathrm{ext}}(2) \le 7$ for every $F \in \mathcal{W}_2$ (specifically, $N_F^{\mathrm{ext}}(2) \le \pi / (2 \arcsin(r_2 / (1 + 2 R_2))) = 7.9561\ldots$). We emphasize explicitly that the non-congruent exterior upper bound $N_F^{\mathrm{ext}}(2) \le 7$ is due to I.~Hortob\'agyi \cite{Hor76}. On the other hand, I.~Hortob\'agyi \cite{Hor76} neither allows bodies overlapping $\mathrm{int}(F)$ (so does not bound $N(2)$, $N^{\mathrm{int}}(2)$, or $N_F(2)$), nor proves that $7$ external constant-width-$1$ bodies can touch an arbitrary $F \in \mathcal{W}_2$ such as the Euclidean disk $B(0, 1/2)$ with strict pairwise disjointness, nor treats dimensions $d \ge 3$.
+
+For the planar upper bound $N^{\mathrm{int}}(2) \le 8$, the Jung--Blaschke inradius theorem \cite{Bla15,BF34,Jun01} implies that the inball centers $c_1, \ldots, c_n$ of any $n$ pairwise interior-disjoint bodies $F_1, \ldots, F_n \in \mathcal{W}_2$ intersecting a planar set $F$ of diameter at most $1$ satisfy $\|c_i - c_j\| \ge 2 r_2$ for $i \ne j$ and $\|c_i - c_j\| \le 1 + 2 R_2$, so after rescaling by $(2 r_2)^{-1} = (3 + \sqrt{3})/4$ the points form a $1$-separated set of diameter at most
+\begin{equation}\label{eq:9}
+D_* := \frac{1 + 2 R_2}{2(1 - R_2)} = \frac{5 + 3\sqrt{3}}{4} = 2.549038\ldots, \qquad R_* := \frac{R_2}{1 - R_2} = \frac{\sqrt{3} + 1}{2} = 1.366025\ldots.
+\end{equation}
+The minimum diameter $m_n$ of $n$ pairwise $1$-separated points in $\mathbb{R}^2$ was studied by P.~Bateman and P.~Erd\H{o}s \cite{BE51} for $n \le 8$ and subsequently for larger $n$ \cite{BMP05}, where $m_8 = 1 / \sin(\pi / 7) = 2.304764\ldots < D_* < m_9 \approx 2.5793$. Note that $D_*$ lies within $1.2$ percent of $m_9$ and strictly below $1 / (2 \sin(\pi / 16)) = 2.562915\ldots$; in Section~\ref{sec:upper} we establish the non-existence of $9$-point configurations directly from first principles by an elementary, self-contained seven-subcase polar-angle and antipodal-sum analysis, simultaneously yielding $N^{\mathrm{int}}(2) \le 8$ and recovering the bound $N_F^{\mathrm{ext}}(2) \le 7$ of I.~Hortob\'agyi \cite{Hor76} via~\eqref{eq:7}.
+
+In high dimensions $d \to \infty$, G.~A.~Kabatianskii and V.~I.~Levenshtein \cite{KL78} proved that the Euclidean sphere kissing number $K(d)$ satisfies $K(d) \le 2^{(0.4014\ldots + o(1)) d}$, whereas I.~Talata \cite{Tal98} established exponential lower bounds for translative kissing numbers of convex bodies (see also C.~Zong \cite{Zon98}), O.~Schramm \cite{Schr88} constructed constant-width bodies with sharp conical geometry in connection with illumination and Borsuk's problem, and A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, and D.~Radchenko \cite{ABNPR25} constructed constant-width bodies of exponentially small volume relative to the ball of the same width. Our Theorem~\ref{thm:highd} shows quantitatively that even congruent bodies of revolution of the planar Reuleaux triangle touch the Euclidean ball $B(0, 1/2)$ externally with strict pairwise disjointness in numbers at least $d^{-1/2} (11/8)^{d-1}$, strictly exceeding the asymptotic Euclidean sphere kissing number $K(d)$ in its exponential base.
+
+\subsection{Main results}
+
+\begin{theorem}[Exact one-dimensional classification]\label{thm:dim1}
+A subset $K \subset \mathbb{R}^1$ belongs to $\mathcal{W}_1$ if and only if $K = [a, a + 1]$ for some $a \in \mathbb{R}$. Consequently,
+\[
+N(1) = 2, \qquad N_F(1) = 2 \quad \text{for every } F \in \mathcal{W}_1, \qquad N^{\mathrm{int}}(1) = 3.
+\]
+Moreover, for every $F \in \mathcal{W}_1$, one has $N_F^{\mathrm{ext}}(1) = N_F^{\mathrm{ext,strict}}(1) = 2$.
+\end{theorem}
+
+\begin{theorem}[Exact planar resolution, universal invariance, and exterior dichotomy]\label{thm:dim2}
+In $\mathbb{R}^2$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(Sharp general upper bound.)} For every bounded set $F \subset \mathbb{R}^2$ with $\mathrm{diam}(F) \le 1$ and every $F_1, \ldots, F_n \in \mathcal{W}_2$ with pairwise disjoint interiors satisfying $F_i \cap F \ne \varnothing$ for all $i$, one has $n \le 8$.
+\item \textup{(Exact global and fixed-center maxima.)} One has
+\[
+N(2) = N^{\mathrm{int}}(2) = 8, \qquad N_F(2) = 8 \quad \text{for every } F \in \mathcal{W}_2.
+\]
+More precisely, for every $F \in \mathcal{W}_2$ there exist $8$ strictly pairwise disjoint bodies $F_1, \ldots, F_8 \in \mathcal{W}_2$, each congruent to the standard Reuleaux triangle of width $1$, such that $F_i \cap F \ne \varnothing$ for all $1 \le i \le 8$. In addition, when $F$ is the regular Reuleaux heptagon of width $1$, the value $8$ is also realized with full $7$-fold rotational symmetry by taking $F_1 = B(0, 1/2)$ and $F_2, \ldots, F_8$ congruent radial Reuleaux triangles.
+\item \textup{(Universal strict exterior dichotomy; upper bound due to I.~Hortob\'agyi \cite{Hor76}, sharpening J.~Schopp \cite{Scho70}.)} For every $F \in \mathcal{W}_2$,
+\[
+N_F^{\mathrm{ext}}(2) = N_F^{\mathrm{ext,strict}}(2) = 7,
+\]
+and the lower bound $7$ is realized for every $F \in \mathcal{W}_2$ by $7$ strictly pairwise disjoint congruent Reuleaux triangles whose axes point along the $7$-th roots of unity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Strict separation from Euclidean disks in $\mathbb{R}^2$]\label{prop:disks}
+Let $D_0 = B(0, 1/2) \subset \mathbb{R}^2$ be the closed Euclidean disk of constant width $1$, and restrict $F_1, \ldots, F_n$ to closed unit-diameter disks $B(c_i, 1/2)$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The maximum $n$ with $F_i \cap F_j = \varnothing$ ($i \ne j$) and $F_i \cap D_0 \ne \varnothing$ (with or without $\mathrm{int}(F_i) \cap \mathrm{int}(D_0) = \varnothing$) is $5$.
+\item The maximum $n$ with $\mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing$ ($i \ne j$), $\mathrm{int}(F_i) \cap \mathrm{int}(D_0) = \varnothing$, and $F_i \cap D_0 \ne \varnothing$ is $6$.
+\item The maximum $n$ with $\mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing$ ($i \ne j$) and $F_i \cap D_0 \ne \varnothing$ is $7$.
+\end{enumerate}
+Each value is strictly smaller than the corresponding constant-width maximum in Theorem~\ref{thm:dim2} ($5 < 7$ for strict exterior, $6 < 7$ for exterior interior-disjoint, and $5 < 7 < 8$ for general contact).
+\end{proposition}
+
+\begin{theorem}[All-dimensional exponential bounds and three-dimensional lower bound]\label{thm:highd}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(Finiteness and volume upper bound.)} For every $d \ge 1$, the set of admissible counts is bounded above and
+\begin{equation}\label{eq:10}
+N(d) \le N^{\mathrm{int}}(d) \le \left(\frac{1 + R_d}{1 - R_d}\right)^d < \bigl(3 + 2\sqrt{2}\bigr)^d,
+\end{equation}
+where $R_d = \sqrt{d / (2(d + 1))} < 1/\sqrt{2}$ and $3 + 2\sqrt{2} = 5.828427\ldots = 2^{2.543106\ldots}$.
+\item \textup{(Revolved Reuleaux exponential lower bound surpassing $K(d)$.)} For every $d \ge 2$,
+\begin{equation}\label{eq:11}
+\frac{1}{\sqrt{d}}\left(\frac{11}{8}\right)^{d-1} \le N_{B(0, 1/2)}^{\mathrm{ext,strict}}(d) \le N(d),
+\end{equation}
+realized by strictly pairwise disjoint congruent revolved Reuleaux bodies externally touching $B(0, 1/2)$, where $11/8 = 1.375 = 2^{0.459431\ldots} > 2^{0.4014\ldots}$.
+\item \textup{(Universal central-body exponential lower bound.)} For every $d \ge 2$ and every $F \in \mathcal{W}_d$,
+\begin{equation}\label{eq:12}
+\frac{1}{\sqrt{d}}\left(\frac{7}{6}\right)^{d-1} \le N_F^{\mathrm{ext,strict}}(d) \le N_F(d),
+\end{equation}
+realized by strictly pairwise disjoint congruent revolved Reuleaux bodies externally touching $F$, where $7/6 = 1.166666\ldots = 2^{0.222392\ldots}$.
+\item \textup{(Dimension three.)} In $\mathbb{R}^3$, at least $20$ strictly pairwise disjoint congruent revolved Reuleaux bodies touch $B(0, 1/2)$ externally, and combined with~\eqref{eq:10} one has
+\begin{equation}\label{eq:13}
+20 \le N_{B(0, 1/2)}^{\mathrm{ext,strict}}(3) \le N(3) \le N^{\mathrm{int}}(3) \le 71,
+\end{equation}
+since $((1 + R_3)/(1 - R_3))^3 = 71.970\ldots$ with $R_3 = \sqrt{3/8}$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:1} summarizes the resulting bounds across dimensions. In Table~\ref{tab:1}, the universal bound~\eqref{eq:12} is uniform over all $d \ge 2$ and all $F \in \mathcal{W}_d$ (exceeding $1$ for every $d \ge 8$, where $8^{-1/2}(7/6)^7 = 1.0401\ldots$), while at $d = 4$ the bound~\eqref{eq:11} directly evaluates to $4^{-1/2}(11/8)^3 = 1.2998\ldots$ (giving $N(4) \ge 2$ even before applying non-asymptotic four-dimensional spherical codes).
+
+\begin{table}[ht]
+\centering
+\caption{Exact values and bounds on touching numbers across dimensions $d \ge 1$.}\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccccccc}
+\hline
+$d$ & $R_d$ & $r_d$ & Bounds on $N(d)$ & Univ.\ $N_F(d)$ & Univ.\ $N_F^{\mathrm{ext,strict}}(d)$ & $\lfloor (\frac{1+R_d}{1-R_d})^d \rfloor$ \\
+\hline
+$1$ & $0.500000$ & $0.500000$ & $N(1) = 2$ ($N^{\mathrm{int}}(1) = 3$) & $2$ & $2$ ($= N_F^{\mathrm{ext}}(1)$) & $3$ \\
+$2$ & $0.577350$ & $0.422650$ & $N(2) = N^{\mathrm{int}}(2) = 8$ & $8$ & $7$ ($= N_F^{\mathrm{ext}}(2)$) & $13$ \\
+$3$ & $0.612372$ & $0.387628$ & $20 \le N(3) \le N^{\mathrm{int}}(3) \le 71$ & $\le 71$ & $\ge 1$; $20$ for $B(0,\tfrac{1}{2})$ & $71$ \\
+$4$ & $0.632456$ & $0.367544$ & $2 \le N(4) \le N^{\mathrm{int}}(4) \le 389$ & $\le 389$ & $\ge 1$ via~\eqref{eq:12} & $389$ \\
+$d \ge 2$ & $\sqrt{\frac{d}{2(d+1)}}$ & $1 - R_d$ & $d^{-1/2}(\tfrac{11}{8})^{d-1} \le N(d) < (3 + 2\sqrt{2})^d$ & $\ge d^{-1/2}(\tfrac{7}{6})^{d-1}$ & $\ge d^{-1/2}(\tfrac{7}{6})^{d-1}$ & $\lfloor (\frac{1+R_d}{1-R_d})^d \rfloor$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Scope, open problems, and organization}
+
+Two central high-dimensional questions remain open and are not settled here:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Determining the exact value of $N(d)$ (and testing whether $N_F(d)$ remains independent of $F \in \mathcal{W}_d$) for any dimension $d \ge 3$, beginning with $N(3) \in [20, 71]$.
+\item Determining whether $\lim_{d \to \infty} N(d)^{1/d}$ exists and locating its value inside $[11/8, 3 + 2\sqrt{2}] \approx [1.375, 5.828]$; in particular, deciding whether non-rotational high-dimensional constant-width bodies with sharper conical tips (compare \cite{ABNPR25,Schr88}) yield an exponential lower-bound base strictly above $(\sin(2\alpha_*))^{-1} = 1.375209\ldots$, and whether small-volume or spherical-projection methods reduce the upper-bound base below $3 + 2\sqrt{2}$.
+\end{enumerate}
+
+Section~\ref{sec:found} proves the support-function criterion, Jung's theorem, and the Jung--Blaschke inradius theorem with its maximum-inball contact structure. Section~\ref{sec:dim1} proves Theorem~\ref{thm:dim1}. Section~\ref{sec:highd} proves Theorem~\ref{thm:highd}. Section~\ref{sec:poly} treats regular Reuleaux $(2m + 1)$-gons, the symmetric Reuleaux heptagon realization, the universal $7$-body strict exterior construction, and Proposition~\ref{prop:disks}. Section~\ref{sec:univ8} proves universal planar central-body invariance $N_F(2) \ge 8$ via planar three-contact antipodal duality and four explicit rational Reuleaux templates. Section~\ref{sec:upper} proves the sharp planar upper bound $N^{\mathrm{int}}(2) \le 8$ and completes the proof of Theorem~\ref{thm:dim2}. Section~\ref{sec:index} indexes all public definitions and theorems of the accompanying mechanical verification with exact declaration anchors.
+
+\section{Constant-Width Foundations and Jung--Blaschke Duality}\label{sec:found}
+
+Throughout this section, let $d \in \mathbb{N}$ and write $h_K(u) := \sup_{x \in K} \langle x, u \rangle$ for bounded nonempty $K \subset \mathbb{R}^d$.
+
+\begin{proposition}[Support-function criterion]\label{prop:support}
+A subset $K \subset \mathbb{R}^d$ belongs to $\mathcal{W}_d$ if and only if $K$ is nonempty, compact, and convex and satisfies $h_K(u) + h_K(-u) = 1$ for every $u \in \mathbb{S}^{d-1}$. In particular, $B(c, 1/2) \in \mathcal{W}_d$ for every $c \in \mathbb{R}^d$.
+\end{proposition}
+
+\begin{proof}
+For nonempty compact convex $K$, the projection $I_u := \{\langle x, u \rangle : x \in K\}$ is a nonempty compact interval $[a_u, b_u]$ with $b_u = h_K(u)$ and $a_u = -h_K(-u)$, so $\mathrm{diam}(I_u) = h_K(u) + h_K(-u)$. For $K = B(c, 1/2)$ and $u \in \mathbb{S}^{d-1}$, the Cauchy--Schwarz inequality yields $\langle x, u \rangle \le \langle c, u \rangle + 1/2$, attained at $c + \frac{1}{2} u \in B(c, 1/2)$, so $h_K(u) + h_K(-u) = 1$ (vacuously for $d = 0$).
+\end{proof}
+
+\begin{lemma}[Diameter of constant-width bodies]\label{lem:diam}
+For every $d \ge 1$ and $K \in \mathcal{W}_d$, one has $\mathrm{diam}(K) = 1$.
+\end{lemma}
+
+\begin{proof}
+For distinct $x, y \in K$, setting $u := (x - y)/\|x - y\| \in \mathbb{S}^{d-1}$ gives $\|x - y\| = \langle x, u \rangle + \langle y, -u \rangle \le h_K(u) + h_K(-u) = 1$. Conversely, fix any $u_0 \in \mathbb{S}^{d-1}$ and pick $x_+, x_- \in K$ attaining $h_K(u_0)$ and $h_K(-u_0)$ by compactness; then $1 = \langle x_+ - x_-, u_0 \rangle \le \|x_+ - x_-\| \le \mathrm{diam}(K)$.
+\end{proof}
+
+\begin{theorem}[Jung enclosing-ball theorem \cite{Jun01}]\label{thm:jung}
+Let $S \subset \mathbb{R}^d$ be nonempty and bounded with $\mathrm{diam}(S) \le 1$. Then there exists $c \in \mathbb{R}^d$ such that $S \subset B(c, R_d)$, where $R_d = \sqrt{d / (2(d + 1))}$.
+\end{theorem}
+
+\begin{proof}
+The case $d = 0$ is immediate; assume $d \ge 1$ and replace $S$ by its nonempty compact closure $K := \overline{S}$, which retains $\mathrm{diam}(K) \le 1$. The continuous function $f(x) := \max_{y \in K} \|x - y\|$ satisfies $f(y_0) \le 1$ for any fixed $y_0 \in K$ and $f(x) \ge \|x - y_0\| > 2$ outside $B(y_0, 2)$, so $f$ attains its global minimum $R := \min_{x \in \mathbb{R}^d} f(x)$ at some $c \in B(y_0, 2)$, with $S \subset K \subset B(c, R)$.
+
+Set $A := \{y \in K : \|y - c\| = R\}$. We claim $c \in \mathrm{conv}(A)$. Otherwise, since $A$ is compact, Carath\'eodory's theorem ensures that $\mathrm{conv}(A)$ is compact, so geometric Hahn--Banach separation furnishes $v \in \mathbb{R}^d \setminus \{0\}$ and $\delta > 0$ with $\langle y - c, v \rangle \ge \delta$ for all $y \in A$. Let $U := \{y \in K : \langle y - c, v \rangle > \delta / 2\}$; on the compact complement $K \setminus U$ (if nonempty) one has $\max_{y \in K \setminus U} \|y - c\| = R' < R$. For sufficiently small $\varepsilon > 0$ and $c' := c + \varepsilon v$, every $y \in U$ obeys $\|y - c'\|^2 < R^2 - \varepsilon \delta + \varepsilon^2 \|v\|^2 < R^2$ while every $y \in K \setminus U$ obeys $\|y - c'\| \le R' + \varepsilon \|v\| < R$, contradicting minimality of $R$.
+
+By Carath\'eodory's theorem, there exist an affinely independent subset $T \subset A$ of size $1 \le |T| \le d + 1$ and weights $w_a > 0$ ($a \in T$) with $\sum_{a \in T} w_a = 1$ and $\sum_{a \in T} w_a (a - c) = 0$. Expanding the weighted squared distances gives
+\begin{equation}\label{eq:14}
+\sum_{a \in T} \sum_{b \in T} w_a w_b \|a - b\|^2 = \sum_{a, b \in T} w_a w_b \bigl(\|a - c\|^2 + \|b - c\|^2 - 2\langle a - c, b - c \rangle\bigr) = 2 R^2.
+\end{equation}
+Since $\|a - b\| \le 1$ for $a \ne b$, $\|a - a\| = 0$, and $\sum_{a \in T} w_a^2 \ge |T|^{-1} \ge (d + 1)^{-1}$ by the Cauchy--Schwarz inequality, we obtain $2 R^2 \le 1 - \sum_{a \in T} w_a^2 \le d / (d + 1)$, hence $R \le \sqrt{d / (2(d + 1))} = R_d$.
+\end{proof}
+
+\begin{lemma}[Maximum inball contacts and antipodal boundary points]\label{lem:inball}
+Let $d \ge 1$ and $K \in \mathcal{W}_d$. Then there exist $c \in K$, $r \in [1 - R_d, 1/2]$ with $B(c, r) \subset K \subset B(c, 1 - r)$, a finite subset $T \subset \mathbb{S}^{d-1}$ with $2 \le |T| \le d + 1$, and strictly positive weights $(w_u)_{u \in T}$ such that $\sum_{u \in T} w_u = 1$, $\sum_{u \in T} w_u u = 0$, $h_K(u) - \langle c, u \rangle = r$ for all $u \in T$, and $p_u := c - (1 - r) u \in K$ for all $u \in T$.
+\end{lemma}
+
+\begin{proof}
+By Hahn--Banach separation for the compact convex set $K$, for any $x \in \mathbb{R}^d$ and $\rho \ge 0$ one has $B(x, \rho) \subset K$ if and only if $g(x) := \min_{u \in \mathbb{S}^{d-1}} (h_K(u) - \langle x, u \rangle) \ge \rho$. By~\eqref{eq:1}, $(h_K(u) - \langle x, u \rangle) + (h_K(-u) - \langle x, -u \rangle) = 1$, so $g(x) \le 1/2$ everywhere and $g(x) < 0$ outside $K$. By continuity and compactness, $g$ attains its maximum $r \in [0, 1/2]$ at some $c \in K$, giving $B(c, r) \subset K$ and, for every $y \in K$ and $v \in \mathbb{S}^{d-1}$, $\langle y - c, v \rangle \le h_K(v) - \langle c, v \rangle = 1 - (h_K(-v) - \langle c, -v \rangle) \le 1 - r$, so $K \subset B(c, 1 - r)$.
+
+Let $U := \{u \in \mathbb{S}^{d-1} : h_K(u) - \langle c, u \rangle = r\} \ne \varnothing$. If $0 \notin \mathrm{conv}(U)$, Hahn--Banach separation yields $v \in \mathbb{R}^d$ and $\delta > 0$ with $\langle u, v \rangle \le -\delta$ on $U$, giving $g(c + \varepsilon v) > r$ for small $\varepsilon > 0$, contradicting maximality of $r$. Thus $0 \in \mathrm{conv}(U)$, and Carath\'eodory's theorem yields an affinely independent subset $T \subset U$ of size $1 \le |T| \le d + 1$ (necessarily $|T| \ge 2$ since $\|u\| = 1$) and weights $w_u > 0$ with $\sum_{u \in T} w_u = 1$ and $\sum_{u \in T} w_u u = 0$.
+
+For each $u \in T$, compactness supplies $q \in K$ attaining $h_K(-u) = 1 - h_K(u) = 1 - r - \langle c, u \rangle$, so $q - c = -(1 - r) u + w$ with $\langle w, u \rangle = 0$. Taking $z := c + r ((1 - r) u - w)/\sqrt{(1 - r)^2 + \|w\|^2} \in B(c, r) \subset K$ gives $1 \ge \|q - z\| = \sqrt{(1 - r)^2 + \|w\|^2} + r$, forcing $w = 0$ and hence $q = c - (1 - r) u = p_u \in K$. Applying Theorem~\ref{thm:jung} to $\{p_u : u \in T\} \subset K$ supplies $c_0 \in \mathbb{R}^d$ with $\|p_u - c_0\| \le R_d$ for all $u \in T$; since $\sum_{u \in T} w_u u = 0$,
+\[
+R_d^2 \ge \sum_{u \in T} w_u \|p_u - c_0\|^2 = (1 - r)^2 + \|c - c_0\|^2 \ge (1 - r)^2,
+\]
+so $1 - r \le R_d$ and $r \ge 1 - R_d$.
+\end{proof}
+
+\begin{corollary}[Jung--Blaschke inradius theorem \cite{Bla15,BF34,Jun01}]\label{cor:jb}
+For every $d \ge 1$ and $K \in \mathcal{W}_d$, there exists $c \in \mathbb{R}^d$ with $B(c, 1 - R_d) \subset K \subset B(c, R_d)$, and $\mathrm{int}(K) \ne \varnothing$. If $K_1, K_2 \in \mathcal{W}_d$ satisfy $\mathrm{int}(K_1) \cap \mathrm{int}(K_2) = \varnothing$ and $B(c_i, \rho) \subset K_i$ ($\rho > 0$), then $\|c_1 - c_2\| \ge 2\rho$.
+\end{corollary}
+
+\begin{proof}
+Since $R_d < 1/\sqrt{2} < 1$, we have $1 - R_d > 0$, and Lemma~\ref{lem:inball} yields $B(c, 1 - R_d) \subset B(c, r) \subset K \subset B(c, 1 - r) \subset B(c, R_d)$. If $\|c_1 - c_2\| < 2\rho$, then $\frac{1}{2}(c_1 + c_2) \in B^\circ(c_1, \rho) \cap B^\circ(c_2, \rho) \subset \mathrm{int}(K_1) \cap \mathrm{int}(K_2)$.
+\end{proof}
+
+\section{Exact One-Dimensional Classification}\label{sec:dim1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim1}]
+Identifying $\mathbb{R}^1$ with $\mathbb{R}$ and writing $e_0$ for the unit vector, every $K \in \mathcal{W}_1$ is a nonempty compact interval $[a, b]$ with $b - a = h_K(e_0) + h_K(-e_0) = 1$, so $K = [a, a + 1]$; conversely $[a, a + 1] = B(a + 1/2, 1/2) \in \mathcal{W}_1$ by Proposition~\ref{prop:support}.
+
+Fix $F = [a, a + 1] \in \mathcal{W}_1$. Taking $F_1 = [a - 1, a]$ and $F_2 = [a + 1/2, a + 3/2]$ yields $F_1 \cap F_2 = \varnothing$, $a \in F_1 \cap F$, and $a + 1 \in F_2 \cap F$, so $N_F(1) \ge 2$. Conversely, if $F_i = [b_i, b_i + 1]$ ($1 \le i \le n$) are pairwise disjoint and each intersects $[a, a + 1]$, then $b_i \in [a - 1, a + 1]$ for all $i$; if $n \ge 3$, ordering three left endpoints $b_{i_1} \le b_{i_2} \le b_{i_3}$ forces $b_{i_2} > b_{i_1} + 1$ and $b_{i_3} > b_{i_2} + 1$, whence $b_{i_3} > b_{i_1} + 2 \ge a + 1$, impossible. Thus $N_F(1) = 2$ for every $F \in \mathcal{W}_1$, and $N(1) = 2$.
+
+For interior disjointness, $F = [0, 1]$ with $F_1 = [-1, 0]$, $F_2 = [0, 1]$, $F_3 = [1, 2]$ achieves pairwise disjoint interiors $(-1, 0), (0, 1), (1, 2)$ and all intersect $F$, so $N^{\mathrm{int}}(1) \ge 3$. Conversely, if $F_i = [b_i, b_i + 1]$ ($1 \le i \le n$) have pairwise disjoint open interiors and all meet $[a, a + 1]$, then $b_i \in [a - 1, a + 1]$ and $|b_i - b_j| \ge 1$ for $i \ne j$; if $n \ge 4$, sorting four left endpoints gives $a + 1 \ge b_{i_4} \ge b_{i_1} + 3 \ge a + 2$, a contradiction. Hence $N^{\mathrm{int}}(1) = 3$. Finally, for $F = [a, a + 1]$, imposing $\mathrm{int}(F_i) \cap (a, a + 1) = \varnothing$ together with $F_i \cap [a, a + 1] \ne \varnothing$ forces $F_i \in \{[a - 1, a], [a + 1, a + 2]\}$, which are already strictly disjoint from each other ($a < a + 1$), so $N_F^{\mathrm{ext}}(1) = N_F^{\mathrm{ext,strict}}(1) = 2$.
+\end{proof}
+
+\section{High-Dimensional Exponential Bounds, Revolved Reuleaux Bodies, and Dimension Three}\label{sec:highd}
+
+\subsection{Volume packing upper bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:highd}\textup{(1)}]
+Let $d \ge 1$, let $F \in \mathcal{W}_d$, and let $F_1, \ldots, F_n \in \mathcal{W}_d$ have pairwise disjoint interiors and satisfy $F_i \cap F \ne \varnothing$ for each $i$. By Lemma~\ref{lem:diam} and Theorem~\ref{thm:jung}, choose $O \in \mathbb{R}^d$ with $F \subset B(O, R_d)$; by Corollary~\ref{cor:jb}, choose $c_i \in \mathbb{R}^d$ with $B(c_i, 1 - R_d) \subset F_i \subset B(c_i, R_d)$, and pick $y_i \in F_i \cap F$. The open balls $B^\circ(c_i, 1 - R_d) \subset \mathrm{int}(F_i)$ are pairwise disjoint, and every $x \in B^\circ(c_i, 1 - R_d)$ obeys
+\begin{equation}\label{eq:15}
+\|x - O\| \le \|x - c_i\| + \|c_i - y_i\| + \|y_i - O\| < (1 - R_d) + R_d + R_d = 1 + R_d.
+\end{equation}
+Hence $\bigsqcup_{i=1}^n B^\circ(c_i, 1 - R_d) \subset B^\circ(O, 1 + R_d)$. Comparing $d$-dimensional Lebesgue measures and canceling $\mathrm{vol}_d(B^\circ(0, 1)) \in (0, \infty)$ gives $n (1 - R_d)^d \le (1 + R_d)^d$, so all admissible count sets are bounded above and $N(d) \le N^{\mathrm{int}}(d) \le ((1 + R_d)/(1 - R_d))^d$. Since $R_d^2 = d / (2(d + 1)) < 1/2$ gives $0 < R_d < 1/\sqrt{2}$, we have $(1 + R_d)/(1 - R_d) < (\sqrt{2} + 1)/(\sqrt{2} - 1) = 3 + 2\sqrt{2}$, proving~\eqref{eq:10}.
+\end{proof}
+
+\subsection{Revolved Reuleaux bodies and conical enclosure}
+
+For $d \ge 2$ and $u \in \mathbb{S}^{d-1}$, define the \emph{revolved Reuleaux body} with apex $0$ and axis $u$ by
+\begin{equation}\label{eq:16}
+\mathcal{R}_d(u) := B(0, 1) \cap \bigcap_{\substack{v \in \mathbb{S}^{d-1} \\ \langle v, u \rangle = 0}} B\left(\frac{\sqrt{3}}{2}\, u - \frac{1}{2}\, v,\, 1\right).
+\end{equation}
+Decomposing $x \in \mathbb{R}^d$ as $x = a u + x_\perp$ with $a = \langle x, u \rangle$, $x_\perp \perp u$, and $b = \|x_\perp\| \ge 0$, maximizing $\|x - (\frac{\sqrt{3}}{2} u - \frac{1}{2} v)\|^2 = (a - \frac{\sqrt{3}}{2})^2 + b^2 + \frac{1}{4} + \langle x_\perp, v \rangle$ over $v \in \mathbb{S}^{d-1} \cap u^\perp$ (nonempty since $d \ge 2$) yields the radial slice characterization
+\begin{equation}\label{eq:17}
+x \in \mathcal{R}_d(u) \iff a^2 + b^2 \le 1 \ \text{ and }\ \left(a - \frac{\sqrt{3}}{2}\right)^2 + \left(b + \frac{1}{2}\right)^2 \le 1.
+\end{equation}
+In particular, $0 \in \mathcal{R}_d(u)$, every $x \in \mathcal{R}_d(u)$ satisfies $a \ge 0$, $b \le 1/2$, and $b \le \sqrt{3}\, a$, and the entire equatorial rim $\{\frac{\sqrt{3}}{2} u + \frac{1}{2} v : v \in \mathbb{S}^{d-1} \cap u^\perp\}$ lies in $\mathcal{R}_d(u)$.
+
+\begin{proposition}[Constant width and congruence of revolved Reuleaux bodies]\label{prop:rev}
+For every $d \ge 2$ and $u \in \mathbb{S}^{d-1}$, one has $\mathcal{R}_d(u) \in \mathcal{W}_d$, and $\mathcal{R}_d(u_1)$ is congruent to $\mathcal{R}_d(u_2)$ for all $u_1, u_2 \in \mathbb{S}^{d-1}$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:16}, $\mathcal{R}_d(u)$ is nonempty, compact, and convex, and any orthogonal map sending $u_1$ to $u_2$ sends $\mathcal{R}_d(u_1)$ to $\mathcal{R}_d(u_2)$. First verify $\mathrm{diam}(\mathcal{R}_d(u)) \le 1$: for $x_i = a_i u + x_{i, \perp} \in \mathcal{R}_d(u)$ with $b_i = \|x_{i, \perp}\| \in [0, 1/2]$ ($i = 1, 2$), the Cauchy--Schwarz inequality gives $\|x_1 - x_2\|^2 \le (a_1 - a_2)^2 + (b_1 + b_2)^2$, which is the squared Euclidean distance between the two points $z_1 = (a_1, b_1)$ and $z_2 = (a_2, -b_2)$ of the planar Reuleaux slice $T_0 = \{(a, t) \in \mathbb{R}^2 : a^2 + t^2 \le 1,\ (a - \sqrt{3}/2)^2 + (|t| + 1/2)^2 \le 1\}$. Expanding the slice inequalities bounds $(a_1 - a_2)^2 + (b_1 + b_2)^2 \le 1$: since $T_0$ is the intersection of the three unit disks around $V_0 = (0, 0)$ and $V_\pm = (\sqrt{3}/2, \pm 1/2)$, if $a_1 \le \sqrt{3}/2$ and $a_2 \le \sqrt{3}/2$, writing $u_i = \sqrt{3}/2 - a_i \in [0, \sqrt{3}/2]$ gives $u_i^2 + (b_i + 1/2)^2 \le 1$ and hence $(u_1 - u_2)^2 + (b_1 + b_2)^2 \le u_1^2 + u_2^2 + (b_1 + b_2)^2 \le 1$ using $b_1, b_2 \in [0, 1/2]$; if $a_1 > \sqrt{3}/2$, then $a_1 \in (\sqrt{3}/2, 1]$ and $b_1 \le \sqrt{1 - a_1^2}$ while $z_2 \in B(V_0, 1) \cap B(V_+, 1)$ lies in the convex region where $\|z_1 - z_2\| \le \max(\|z_1 - V_0\|, \|z_1 - V_-\|) \le 1$. Thus $h_{\mathcal{R}_d(u)}(w) + h_{\mathcal{R}_d(u)}(-w) \le 1$ for all $w \in \mathbb{S}^{d-1}$.
+
+For the reverse inequality, fix $w \in \mathbb{S}^{d-1}$; replacing $w$ by $-w$ if necessary, write $w = \alpha u + \beta v_0$ with $\alpha \ge 0$, $\beta \ge 0$, $\alpha^2 + \beta^2 = 1$, and $v_0 \in \mathbb{S}^{d-1} \cap u^\perp$.
+\begin{itemize}[leftmargin=1.8em]
+\item If $\alpha \ge \sqrt{3}/2$ (so $0 \le \beta \le 1/2$), then $w$ itself satisfies $(\alpha - \sqrt{3}/2)^2 + (\beta + 1/2)^2 = 2 - \sqrt{3}\,\alpha + \beta \le 2 - 3/2 + 1/2 = 1$, so both $0$ and $w$ belong to $\mathcal{R}_d(u)$ by~\eqref{eq:17}, giving $h_{\mathcal{R}_d(u)}(w) + h_{\mathcal{R}_d(u)}(-w) \ge \langle w, w \rangle + \langle 0, -w \rangle = 1$.
+\item If $0 \le \alpha \le \sqrt{3}/2$ (so $1/2 \le \beta \le 1$), set $P_+ := \frac{\sqrt{3}}{2} u + \frac{1}{2} v_0 \in \mathcal{R}_d(u)$ and $q := P_+ - w = (\frac{\sqrt{3}}{2} - \alpha) u + (\frac{1}{2} - \beta) v_0$. Its axial coordinate $a_q = \frac{\sqrt{3}}{2} - \alpha$ is nonnegative, its radial norm $b_q = \beta - \frac{1}{2}$ is nonnegative, $(a_q - \sqrt{3}/2)^2 + (b_q + 1/2)^2 = \alpha^2 + \beta^2 = 1$, and $a_q^2 + b_q^2 = 2 - (\sqrt{3}\,\alpha + \beta) \le 1$ because $(\sqrt{3}\,\alpha + \beta)^2 = 1 + 2\alpha^2 + 2\sqrt{3}\,\alpha\beta \ge 1$. Hence $q \in \mathcal{R}_d(u)$ by~\eqref{eq:17}, and $h_{\mathcal{R}_d(u)}(w) + h_{\mathcal{R}_d(u)}(-w) \ge \langle P_+, w \rangle + \langle P_+ - w, -w \rangle = 1$.
+\end{itemize}
+By Proposition~\ref{prop:support}, $\mathcal{R}_d(u) \in \mathcal{W}_d$.
+\end{proof}
+
+\begin{lemma}[Sharp conical enclosure and radial outward sliding]\label{lem:cone}
+Let $d \ge 2$, $u \in \mathbb{S}^{d-1}$, $r > 0$, and $\beta \in (0, \pi/2)$ satisfy
+\begin{equation}\label{eq:18}
+\left(r + \frac{\sqrt{3}}{2}\right) \sin \beta + \frac{1}{2} \cos \beta > 1.
+\end{equation}
+Then for every $t \ge r$ and every $y \in t u + \mathcal{R}_d(u)$, one has $y \ne 0$ and $\langle y, u \rangle > \|y\| \cos \beta$. Consequently, if $u_1, \ldots, u_n \in \mathbb{S}^{d-1}$ satisfy $\langle u_i, u_j \rangle < \cos(2\beta)$ for all $i \ne j$ and $t_1, \ldots, t_n \ge r$, then the bodies $F_i := t_i u_i + \mathcal{R}_d(u_i)$ are strictly pairwise disjoint. Moreover, for any compact $F \subset \mathbb{R}^d$ with $B(0, r) \subset F$, setting $t_*(u) := \sup\{t \ge r : (t u + \mathcal{R}_d(u)) \cap F \ne \varnothing\}$ gives $t_*(u) \ge r$, $(t_*(u) u + \mathcal{R}_d(u)) \cap F \ne \varnothing$, and $\mathrm{int}(t_*(u) u + \mathcal{R}_d(u)) \cap \mathrm{int}(F) = \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Write $y = t u + x$ ($x \in \mathcal{R}_d(u)$) with $a = \langle x, u \rangle \ge 0$ and $b = \|x - a u\| \ge 0$; then $\langle y, u \rangle = t + a \ge r > 0$, so $y \ne 0$. By the Cauchy--Schwarz inequality and~\eqref{eq:17},
+\[
+\left(t + \frac{\sqrt{3}}{2} - (t + a)\right) \sin \beta + \left(b + \frac{1}{2}\right) \cos \beta \le \sqrt{\left(a - \frac{\sqrt{3}}{2}\right)^2 + \left(b + \frac{1}{2}\right)^2} \le 1,
+\]
+which rearranges via $t \ge r$, $\sin \beta > 0$, and~\eqref{eq:18} to $(t + a) \sin \beta - b \cos \beta \ge (r + \sqrt{3}/2) \sin \beta + \frac{1}{2} \cos \beta - 1 > 0$. Thus $b \cos \beta < (t + a) \sin \beta$, and squaring gives $\|y\|^2 \cos^2 \beta = ((t + a)^2 + b^2) \cos^2 \beta < (t + a)^2$, hence $\langle y, u \rangle > \|y\| \cos \beta$. If $y \in F_i \cap F_j$ ($i \ne j$), letting $\widehat{y} = y / \|y\| \in \mathbb{S}^{d-1}$, the spherical triangle inequality yields $\arccos\langle u_i, u_j \rangle \le \arccos\langle u_i, \widehat{y} \rangle + \arccos\langle \widehat{y}, u_j \rangle < 2\beta$, contradicting $\langle u_i, u_j \rangle < \cos(2\beta)$.
+
+For radial sliding, $r u \in (r u + \mathcal{R}_d(u)) \cap F$ and boundedness of $F$ and $\mathcal{R}_d(u)$ show that $S_u := \{t \ge r : (t u + \mathcal{R}_d(u)) \cap F \ne \varnothing\}$ is nonempty and bounded above; sequential compactness of $\mathcal{R}_d(u)$ and closedness of $F$ imply $t_*(u) = \sup S_u \in S_u$. If $z = t_*(u) u + x' \in \mathrm{int}(t_*(u) u + \mathcal{R}_d(u)) \cap \mathrm{int}(F)$, choosing $\varepsilon > 0$ with $B^\circ(z, \varepsilon) \subset F$ gives $(t_*(u) + \varepsilon / 2) u + x' \in F$, contradicting $t_*(u) + \varepsilon / 2 > \sup S_u$.
+\end{proof}
+
+Equality in~\eqref{eq:18} defines the critical cone half-angle
+\begin{equation}\label{eq:19}
+\alpha(r) := \arcsin\left(\frac{1}{\sqrt{(r + \sqrt{3}/2)^2 + 1/4}}\right) - \arctan\left(\frac{1}{2 r + \sqrt{3}}\right).
+\end{equation}
+At $r = 1/2$, $\alpha_* := \alpha(1/2) = \arcsin(2 / \sqrt{5 + 2\sqrt{3}}) - \arctan((1 + \sqrt{3})^{-1}) = 0.407089\ldots\text{ rad}$ ($23.3244\ldots^\circ$), with $\sin(2\alpha_*) = 0.727161\ldots < 8/11$ and $1/\sin(2\alpha_*) = 1.375209\ldots > 11/8$. At the dimension-free inradius limit $r_\infty = 1 - 1/\sqrt{2} = 0.292893\ldots$, $\alpha(r_\infty) = 0.507229\ldots\text{ rad}$ ($29.0620\ldots^\circ$), with $\sin(2\alpha(r_\infty)) = 0.849194\ldots < 6/7$ and $1/\sin(2\alpha(r_\infty)) = 1.177586\ldots > 7/6$.
+
+\subsection{Spherical-code lower bound and proofs of Theorem~\ref{thm:highd}\textup{(2)--(4)}}
+
+\begin{lemma}[Chabauty--Shannon--Wyner spherical-code bound]\label{lem:csw}
+Let $d \ge 2$ and let $c, s > 0$ satisfy $c^2 + s^2 = 1$. Then there exist $n \in \mathbb{N}$ and $u_1, \ldots, u_n \in \mathbb{S}^{d-1}$ with $\langle u_i, u_j \rangle < c$ for all $i \ne j$ and
+\begin{equation}\label{eq:20}
+n \ge \frac{1}{\sqrt{d}}\left(\frac{1}{s}\right)^{d-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The set of code sizes $k \in \mathbb{N}$ realizing $\langle v_i, v_j \rangle < c$ on $\mathbb{S}^{d-1}$ contains $1$ and is bounded above by $((1 + \rho)/\rho)^d$ with $\rho = \sqrt{2(1 - c)}/2 > 0$ (by ball packing in $B^\circ(0, 1 + \rho)$). Let $(u_1, \ldots, u_n)$ be a maximum-cardinality code. By maximality, for every $w \in \mathbb{S}^{d-1}$ there is $i$ with $\langle w, u_i \rangle \ge c$, so $B(0, 1) \setminus \{0\} \subset \bigcup_{i=1}^n C_i$ where $C_i := \{x \in B(0, 1) : \langle x, u_i \rangle \ge c \|x\|\}$. By subadditivity and orthogonal invariance of $\mathrm{vol}_d$, writing $d = m + 1$ ($m \ge 1$) and $\omega_m := \mathrm{vol}_m(B_{\mathbb{R}^m}(0, 1))$, Tonelli's theorem gives $\mathrm{vol}_d(B(0, 1)) \le n\, \mathrm{vol}_d(C(e_1))$ and
+\[
+\mathrm{vol}_d(C(e_1)) \le \omega_m \int_0^c \left(\frac{s}{c}\, t\right)^m dt + \omega_m \int_c^1 s^m\, dt = \omega_m s^m \left(1 - \frac{m}{m + 1}\, c\right) \le \omega_m s^m.
+\]
+Conversely, inscribing in $B(0, 1)$ the cylinder $[-d^{-1/2}, d^{-1/2}] \times B_{\mathbb{R}^m}(0, \sqrt{m / d})$ gives $\mathrm{vol}_d(B(0, 1)) \ge 2 d^{-1/2} (m / (m + 1))^{m/2} \omega_m$. Since $(1 + 1/m)^m = \exp(m \log(1 + 1/m)) \le e < 4$, one has $2 (m / (m + 1))^{m/2} > 1$, so $\mathrm{vol}_d(B(0, 1)) \ge d^{-1/2} \omega_m$. Canceling $\omega_m > 0$ yields~\eqref{eq:20}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:highd}\textup{(2)}]
+For $d \ge 2$, take $s = 8/11$ and $c = \sqrt{57}/11$ ($c^2 + s^2 = 1$), and define $\beta \in (0, \pi/4)$ by $\sin\beta = \sqrt{(1 - c)/2}$ and $\cos\beta = \sqrt{(1 + c)/2}$, so $\cos(2\beta) = c$. From $\sqrt{3} > 1.73205$ and $\sqrt{57} < 7.54984$ we obtain $\sin\beta > 0.39601$, $\cos\beta > 0.91824$, and $(1/2 + \sqrt{3}/2)\sin\beta + \frac{1}{2}\cos\beta > 1.000079 > 1$. Applying Lemma~\ref{lem:csw} yields $n \ge d^{-1/2}(11/8)^{d-1}$ vectors $u_1, \ldots, u_n \in \mathbb{S}^{d-1}$ with $\langle u_i, u_j \rangle < c = \cos(2\beta)$; by Proposition~\ref{prop:rev} and Lemma~\ref{lem:cone}, the congruent bodies $F_i := \frac{1}{2} u_i + \mathcal{R}_d(u_i) \in \mathcal{W}_d$ are strictly pairwise disjoint, meet $B(0, 1/2)$ at $\frac{1}{2} u_i$, and satisfy $\mathrm{int}(F_i) \cap B^\circ(0, 1/2) = \varnothing$ since $\langle y, u_i \rangle \ge 1/2$ for all $y \in F_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:highd}\textup{(3)}]
+For $d \ge 2$ and $F \in \mathcal{W}_d$, translate $F$ by Corollary~\ref{cor:jb} so that $B(0, r_0) \subset F$ with $r_0 = 1 - R_d > 1 - 1/\sqrt{2} > 0.29289$. Take $s = 6/7$, $c = \sqrt{13}/7$ ($c^2 + s^2 = 1$), $\sin\beta = \sqrt{(1 - c)/2} > 0.4923$, and $\cos\beta = \sqrt{(1 + c)/2} > 0.8703$ (using $\sqrt{13} < 3.6056$), giving $(r_0 + \sqrt{3}/2)\sin\beta + \frac{1}{2}\cos\beta > 1.00568 > 1$. Combining Lemma~\ref{lem:csw} with radial outward sliding in Lemma~\ref{lem:cone} along each code vector $u_i$ produces $n \ge d^{-1/2}(7/6)^{d-1}$ strictly pairwise disjoint congruent copies $t_i u_i + \mathcal{R}_d(u_i)$ ($t_i \ge r_0$) externally touching $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:highd}\textup{(4)}]
+Take $c_{20} = 49/72$ and $\beta_{20} \in (0, \pi/4)$ with $\cos(2\beta_{20}) = 49/72$, so $\sin\beta_{20} = \sqrt{23}/12 > 0.39965$, $\cos\beta_{20} = 11/12$, and $(1/2 + \sqrt{3}/2)\sin\beta_{20} + \frac{1}{2}\cos\beta_{20} > 1.00426 > 1$. Normalize the $20$ nonzero integer vectors $v_0, \ldots, v_{19} \in \mathbb{Z}^3$ of Table~\ref{tab:2} to $u_i := v_i / \|v_i\| \in \mathbb{S}^2$.
+
+\begin{table}[ht]
+\centering
+\caption{Explicit $20$-point integer spherical code in $\mathbb{Z}^3$ with $\langle u_i, u_j \rangle < 49/72$.}\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{ccc|ccc}
+\hline
+$i$ & Integer vector $v_i \in \mathbb{Z}^3$ & $\|v_i\|^2$ & $i$ & Integer vector $v_i \in \mathbb{Z}^3$ & $\|v_i\|^2$ \\
+\hline
+$0$ & $(224, 41, 445)$ & $249882$ & $10$ & $(179, -459, -84)$ & $249778$ \\
+$1$ & $(-162, 155, 447)$ & $250078$ & $11$ & $(90, 474, -132)$ & $250200$ \\
+$2$ & $(0, -289, 408)$ & $249985$ & $12$ & $(-447, -204, -91)$ & $249706$ \\
+$3$ & $(199, 387, 246)$ & $249886$ & $13$ & $(443, -168, -159)$ & $249754$ \\
+$4$ & $(-364, -162, 302)$ & $249944$ & $14$ & $(-286, 344, -223)$ & $249861$ \\
+$5$ & $(357, -270, 223)$ & $250078$ & $15$ & $(-145, -371, -302)$ & $249870$ \\
+$6$ & $(-189, 435, 159)$ & $250227$ & $16$ & $(378, 217, -246)$ & $250489$ \\
+$7$ & $(-184, -456, 91)$ & $250073$ & $17$ & $(-289, -13, -408)$ & $250154$ \\
+$8$ & $(469, 112, 132)$ & $249929$ & $18$ & $(162, -155, -447)$ & $250078$ \\
+$9$ & $(-467, 157, 84)$ & $249794$ & $19$ & $(31, 226, -445)$ & $250062$ \\
+\hline
+\end{tabular}
+\end{table}
+
+For all $190$ pairs $0 \le i < j \le 19$, direct integer arithmetic verifies $\langle v_i, v_j \rangle \le 0$ or $5184 \langle v_i, v_j \rangle^2 < 2401 \|v_i\|^2 \|v_j\|^2$ (with $49^2 = 2401$, $72^2 = 5184$; the maximum cosine is $\langle u_2, u_4 \rangle = 170034 / \sqrt{249985 \times 249944} = 0.680232\ldots < 49/72 = 0.680555\ldots$, corresponding to minimum angle $0.822716\ldots\text{ rad} = 47.1381\ldots^\circ > \arccos(49/72) = 47.1129\ldots^\circ > 2\alpha_* = 46.6489\ldots^\circ$). Lemma~\ref{lem:cone} applied to $F_i := \frac{1}{2} u_i + \mathcal{R}_3(u_i)$ gives $20 \le N_{B(0, 1/2)}^{\mathrm{ext,strict}}(3) \le N(3)$, and Theorem~\ref{thm:highd}(1) at $d = 3$ gives $N^{\mathrm{int}}(3) \le \lfloor 71.970\ldots \rfloor = 71$.
+\end{proof}
+
+\section{Planar Reuleaux Polygons, Universal Strict Exterior Touching, and the Disk Hierarchy}\label{sec:poly}
+
+\subsection{Regular Reuleaux $(2m + 1)$-gons and the Reuleaux heptagon realization}
+
+In $\mathbb{R}^2$, the standard Reuleaux triangle
+\begin{equation}\label{eq:21}
+\mathcal{T} := B\bigl((0, 0), 1\bigr) \cap B\Bigl(\bigl(\tfrac{\sqrt{3}}{2}, -\tfrac{1}{2}\bigr), 1\Bigr) \cap B\Bigl(\bigl(\tfrac{\sqrt{3}}{2}, \tfrac{1}{2}\bigr), 1\Bigr)
+\end{equation}
+coincides with $\mathcal{R}_2((1, 0))$ and thus belongs to $\mathcal{W}_2$ by Proposition~\ref{prop:rev}. For every integer $m \ge 1$, set $q := 2m + 1 \ge 3$ and define
+\begin{equation}\label{eq:22}
+\rho_q := \frac{1}{2 \cos(\pi / (2 q))}, \qquad v_k := \rho_q \left(\cos\frac{2\pi k}{q},\, \sin\frac{2\pi k}{q}\right) \quad (0 \le k \le q - 1), \qquad \mathcal{P}_m := \bigcap_{k=0}^{q-1} B(v_k, 1).
+\end{equation}
+
+\begin{proposition}[Regular Reuleaux polygons]\label{prop:rpoly}
+For every integer $m \ge 1$, one has $\mathcal{P}_m \in \mathcal{W}_2$, $B(0, 1 - \rho_q) \subset \mathcal{P}_m$, and $v_k \in \mathcal{P}_m$ for all $0 \le k \le q - 1$.
+\end{proposition}
+
+\begin{proof}
+For $0 \le j, k \le q - 1$ with cyclic distance $s = \min(|j - k|, q - |j - k|) \in \{0, \ldots, m\}$, $\|v_j - v_k\| = 2 \rho_q \sin(\pi s / q) \le 2 \rho_q \sin(\pi m / q) = 2 \rho_q \cos(\pi / (2 q)) = 1$ (with equality at $s = m$). Thus every $v_k \in \mathcal{P}_m$, $B(0, 1 - \rho_q) \subset \mathcal{P}_m$, and $\mathcal{P}_m$ is nonempty, compact, and convex.
+
+Fix $u = (\cos\theta, \sin\theta) \in \mathbb{S}^1$. Since the angles $\frac{2\pi k}{q}$ and $\frac{2\pi k}{q} + \pi$ cover all even and odd multiples of $\frac{\pi}{q}$ modulo $2\pi$, replacing $u$ by $-u$ if necessary yields $k \in \{0, \ldots, q - 1\}$ with $\phi := \theta - (\frac{2\pi k}{q} + \pi) \in [-\frac{\pi}{2q}, \frac{\pi}{2q}]$. Set $p := v_k + u$. For any $j$ at cyclic distance $s \in \{1, \ldots, m\}$ from $k$,
+\[
+\|p - v_j\|^2 = 1 + 4\rho_q \sin\frac{\pi s}{q}\left(\rho_q \sin\frac{\pi s}{q} - \sin\left(\frac{\pi s}{q} \pm \phi\right)\right) \le 1,
+\]
+because $\sin(\frac{\pi s}{q} - \frac{\pi}{2q}) - \rho_q \sin(\frac{\pi s}{q}) = \sin(\frac{\pi(s - 1)}{q}) / (2\cos(\frac{\pi}{2q})) \ge 0$ and (for $s = m$ with $+|\phi|$) $\sin(\frac{\pi m}{q} + |\phi|) = \cos(\frac{\pi}{2q} - |\phi|) \ge \cos(\frac{\pi}{2q}) \ge \frac{1}{2} = \rho_q \sin(\frac{\pi m}{q})$. Thus $v_k, v_k + u \in \mathcal{P}_m$, giving $h_{\mathcal{P}_m}(u) + h_{\mathcal{P}_m}(-u) \ge 1$. Conversely, every $x \in \mathcal{P}_m \subset B(v_k, 1)$ satisfies $\langle x, u \rangle \le \langle v_k, u \rangle + 1$, while the two unit chords $w_- := v_{k+m} - v_k$ and $w_+ := v_{k+m+1} - v_k$ (indices modulo $q$) point along $(\frac{2\pi k}{q} + \pi) \mp \frac{\pi}{2q}$ and decompose $u = \lambda_- w_- + \lambda_+ w_+$ with $\lambda_\mp = \sin(\frac{\pi}{2q} \mp \phi) / \sin(\frac{\pi}{q}) \ge 0$; for every $y \in \mathcal{P}_m \subset B(v_{k+m}, 1) \cap B(v_{k+m+1}, 1)$, expanding $\|y - v_k - w_\pm\|^2 \le 1$ yields $2\langle y - v_k, w_\pm \rangle \ge \|y - v_k\|^2 \ge 0$, hence $\langle y - v_k, u \rangle \ge 0$ and $\langle y, -u \rangle \le \langle v_k, -u \rangle$. Adding yields $h_{\mathcal{P}_m}(u) + h_{\mathcal{P}_m}(-u) = 1$.
+\end{proof}
+
+\begin{proposition}[Symmetric $8$-body realization around the Reuleaux heptagon]\label{prop:hept}
+For the regular Reuleaux heptagon $\mathcal{P}_3 \in \mathcal{W}_2$ ($m = 3$, $q = 7$, $\rho_7 = (2 \cos(\pi / 14))^{-1} = 0.512858\ldots$), setting $F_1 := B(0, 1/2)$ and $F_{k+2} := \rho_7 u_k + \mathcal{R}_2(u_k)$ with $u_k = (\cos(2\pi k / 7), \sin(2\pi k / 7))$ ($0 \le k \le 6$) gives $8$ strictly pairwise disjoint bodies in $\mathcal{W}_2$ all intersecting $\mathcal{P}_3$.
+\end{proposition}
+
+\begin{proof}
+We have $0 \in F_1 \cap \mathcal{P}_3$ and $v_k = \rho_7 u_k \in F_{k+2} \cap \mathcal{P}_3$ for all $k$. Since $0 < \cos(\pi / 14) < 1$, we have $\rho_7 > 1/2$, so every $y \in F_{k+2}$ satisfies $\|y\| \ge \langle y, u_k \rangle \ge \rho_7 > 1/2$ and hence $F_1 \cap F_{k+2} = \varnothing$. Taking any $\beta \in (\alpha(\rho_7), \pi / 7)$ (for instance $\beta = 11/25 = 0.44$, since $\alpha(\rho_7) = 0.402333\ldots < 0.44 < \pi / 7 = 0.448798\ldots$) satisfies~\eqref{eq:18} at $r = \rho_7$ and $\langle u_j, u_k \rangle \le \cos(2\pi / 7) < \cos(2\beta)$ for $j \ne k$, so Lemma~\ref{lem:cone} gives $F_{j+2} \cap F_{k+2} = \varnothing$.
+\end{proof}
+
+\subsection{Universal seven strict exterior Reuleaux triangles and disk separation}
+
+\begin{proposition}[Universal strict exterior lower bound in $\mathbb{R}^2$]\label{prop:ext7}
+For every $F \in \mathcal{W}_2$, there exist $7$ strictly pairwise disjoint bodies $F_1, \ldots, F_7 \in \mathcal{W}_2$, each congruent to $\mathcal{T}$, such that $F_k \cap F \ne \varnothing$ and $\mathrm{int}(F_k) \cap \mathrm{int}(F) = \varnothing$ for all $1 \le k \le 7$.
+\end{proposition}
+
+\begin{proof}
+Translate $F$ by Corollary~\ref{cor:jb} so that $B(0, r_2) \subset F$ ($r_2 = 1 - 1/\sqrt{3}$). Set $\beta = 11/25 = 0.44 < \pi / 7$: since $\sin(0.44) > 0.44 - (0.44)^3/6 > 0.4258$, $\cos(0.44) > 1 - (0.44)^2/2 = 0.9032$, and $r_2 + \sqrt{3}/2 = 1 + \sqrt{3}/6 > 1.28867$, one has $(r_2 + \sqrt{3}/2)\sin\beta + \frac{1}{2}\cos\beta > 1.00031 > 1$. With $u_k = (\cos(2\pi k / 7), \sin(2\pi k / 7))$ ($0 \le k \le 6$), every pair $j \ne k$ satisfies $\langle u_j, u_k \rangle \le \cos(2\pi / 7) < \cos(0.88) = \cos(2\beta)$, so radial outward sliding in Lemma~\ref{lem:cone} yields $t_k \ge r_2$ such that the $7$ congruent copies $t_k u_k + \mathcal{R}_2(u_k)$ are strictly pairwise disjoint and touch $F$ externally.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:disks}]
+For $D_0 = B(0, 1/2)$ and $F_i = B(c_i, 1/2)$, one has $F_i \cap D_0 \ne \varnothing \iff \|c_i\| \le 1$, $\mathrm{int}(F_i) \cap \mathrm{int}(D_0) = \varnothing \iff \|c_i\| \ge 1$, $\mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing \iff \|c_i - c_j\| \ge 1$, and $F_i \cap F_j = \varnothing \iff \|c_i - c_j\| > 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The regular pentagon $c_k = (\cos(2\pi k / 5), \sin(2\pi k / 5))$ ($0 \le k \le 4$) achieves $\|c_k\| = 1$ and $\|c_j - c_k\| \ge 2\sin(\pi / 5) > 1$. Conversely, if $n = 6$ with $\|c_i\| \le 1$ and $\|c_i - c_j\| > 1$ ($i \ne j$), then every $c_i \ne 0$ and for $i \ne j$ the inequality $\|c_i\|^2 + \|c_j\|^2 - 2\|c_i\|\|c_j\|\cos\theta_{ij} > 1 \ge \|c_i\|^2 + \|c_j\|^2 - \|c_i\|\|c_j\|$ gives $\cos\theta_{ij} < 1/2$, so $\theta_{ij} > \pi / 3$, contradicting that the $6$ consecutive polar angles sum to $2\pi$.
+\item The regular hexagon $c_k = (\cos(\pi k / 3), \sin(\pi k / 3))$ ($0 \le k \le 5$) achieves $n = 6$ with $\|c_k\| = 1$ and $\|c_j - c_k\| \ge 1$, whereas for $n = 7$ on $\mathbb{S}^1$ each consecutive polar gap is at least $\pi / 3$, contradicting $7\pi / 3 > 2\pi$.
+\item Adjoining $c_7 = 0$ to the regular hexagon achieves $n = 7$ with $\|c_i\| \le 1$ and $\|c_i - c_j\| \ge 1$. For $n = 8$, if some $c_i = 0$ then the other $7$ lie on $\mathbb{S}^1$ (ruled out by (2)), while if all $8$ are nonzero then every consecutive polar gap still satisfies $\cos\theta_{ij} \le 1/2$, contradicting $8\pi / 3 > 2\pi$.\qedhere
+\end{enumerate}
+\end{proof}
+
+Table~\ref{tab:3} contrasts the four planar contact regimes for unit-diameter Euclidean disks against the universal constant-width maxima of Theorem~\ref{thm:dim2}.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of planar contact regimes for unit-diameter disks and general bodies in $\mathcal{W}_2$.}\label{tab:3}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\hline
+Contact regime around a fixed $F \in \mathcal{W}_2$ & Disks ($D_0$) & All $F \in \mathcal{W}_2$ & Gain \\
+\hline
+Strict exterior ($F_i \cap F_j = \varnothing$, $\mathrm{int}(F_i) \cap \mathrm{int}(F) = \varnothing$) & $5$ & $N_F^{\mathrm{ext,strict}}(2) = 7$ & $+2$ \\
+Exterior interior-disjoint ($\mathrm{int}(F_i)$ pairwise and $F$-disjoint) & $6$ & $N_F^{\mathrm{ext}}(2) = 7$ (upper bound \cite{Hor76}) & $+1$ \\
+Strict disjoint meeting $F$ ($F_i \cap F_j = \varnothing$, $F_i \cap F \ne \varnothing$) & $5$ & $N_F(2) = N(2) = 8$ & $+3$ \\
+Interior-disjoint meeting $F$ ($\mathrm{int}(F_i) \cap \mathrm{int}(F_j) = \varnothing$) & $7$ & $N^{\mathrm{int}}(2) = 8$ & $+1$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Universal Planar Central-Body Invariance via Four Reuleaux Templates}\label{sec:univ8}
+
+\begin{lemma}[Planar three-contact antipodal frame]\label{lem:frame}
+Let $F \in \mathcal{W}_2$. There exist a surjective Euclidean isometry $\Phi : \mathbb{R}^2 \to \mathbb{R}^2$ and an inradius $r \in [1 - 1/\sqrt{3}, 1/2]$ such that $G := \Phi(F)$ satisfies $B(0, r) \subset G \subset B(0, 1 - r)$ and, whenever $r < 1/2$, there exist $c_1, c_2 \in \mathbb{R}$ with
+\begin{equation}\label{eq:23}
+c_{\mathrm{lo}}(r) := 1 - \frac{1}{2(1 - r)^2} \le c_k \le -\sqrt{\frac{1 + c_{\mathrm{lo}}(r)}{2}} =: c_{\mathrm{hi}}(r) \qquad (k = 1, 2)
+\end{equation}
+such that $P_0 := (1 - r, 0)$, $P_1 := ((1 - r) c_1, (1 - r)\sqrt{1 - c_1^2})$, and $P_2 := ((1 - r) c_2, -(1 - r)\sqrt{1 - c_2^2})$ all belong to $G$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:inball} to $F \in \mathcal{W}_2$: we obtain $c \in F$, $r \in [1 - 1/\sqrt{3}, 1/2]$ with $B(c, r) \subset F \subset B(c, 1 - r)$, a contact set $T \subset \mathbb{S}^1$ with $2 \le |T| \le 3$, and positive weights $(w_u)_{u \in T}$ with $\sum_{u \in T} w_u u = 0$ and $p_u = c - (1 - r) u \in F$. Assume $r < 1/2$. If $|T| = 2$, say $T = \{u_1, u_2\}$, then $w_{u_1} u_1 = -w_{u_2} u_2$ forces $w_{u_1} = w_{u_2}$ and $u_2 = -u_1$, yielding $\|p_{u_1} - p_{u_2}\| = 2(1 - r) > 1 = \mathrm{diam}(F)$, impossible. Hence $|T| = 3$. Writing $T = \{u_0, u_1, u_2\}$ and $v_k := -u_k$, translate $c$ to $0$ and rotate so that $v_0 = (1, 0)$ (giving $P_0 \in G$). From $w_0 v_0 + w_1 v_1 + w_2 v_2 = 0$ and $w_k > 0$, the second coordinates of $v_1$ and $v_2$ are nonzero of opposite sign; relabeling if needed, $v_1 = (c_1, \sqrt{1 - c_1^2})$ and $v_2 = (c_2, -\sqrt{1 - c_2^2})$ with $P_1, P_2 \in G$.
+
+For each $k \in \{1, 2\}$, $\|P_k - P_0\|^2 = 2(1 - r)^2 (1 - c_k) \le 1$ gives $c_k \ge c_{\mathrm{lo}}(r) \in [-1/2, 0)$. Write $\phi_k := \arccos c_k \in (0, \phi_{\max}]$ where $\phi_{\max} := \arccos(c_{\mathrm{lo}}(r)) \in (\pi / 2, 2\pi / 3]$. Since $w_1 \sin\phi_1 = w_2 \sin\phi_2$ and $w_1 \cos\phi_1 + w_2 \cos\phi_2 = -w_0 < 0$, we have $\phi_1 + \phi_2 > \pi$, so the angle between $v_1$ and $v_2$ is $2\pi - (\phi_1 + \phi_2) \in (0, \pi)$, and $\|P_1 - P_2\| \le 1$ enforces $2\pi - (\phi_1 + \phi_2) \le \phi_{\max}$. Using $\phi_2 \le \phi_{\max}$ and $\phi_{\max} \le 2\pi / 3$ gives $\phi_1 \ge 2\pi - 2\phi_{\max} \ge \pi - \phi_{\max} / 2$ (and symmetrically for $\phi_2$). Since cosine decreases on $[0, \pi]$, $c_k = \cos\phi_k \le \cos(\pi - \phi_{\max}/2) = -\sqrt{(1 + c_{\mathrm{lo}}(r))/2} = c_{\mathrm{hi}}(r)$.
+\end{proof}
+
+\begin{theorem}[Universal $8$-Reuleaux construction in $\mathbb{R}^2$]\label{thm:univ8}
+For every $F \in \mathcal{W}_2$, there exist $8$ strictly pairwise disjoint bodies $F_0, \ldots, F_7 \in \mathcal{W}_2$, each congruent to $\mathcal{T}$, such that $F_i \cap F \ne \varnothing$ for all $0 \le i \le 7$.
+\end{theorem}
+
+\begin{proof}
+Replace $F$ by $G = \Phi(F)$ from Lemma~\ref{lem:frame} with inradius $r \in [1 - 1/\sqrt{3}, 1/2]$. A symmetric rational template $(s_x, (a_k)_{k=0}^3, (q_k)_{k=0}^3)$ with $s_x \in \mathbb{Q} \cap (-1/10, 0)$, $a_k = (a_{k, x}, a_{k, y}) \in \mathbb{Q}^2$, $q_k \in \mathbb{Q}_{\ge 0}$, and Pythagorean unit vector $u(q) := ((1 - q^2)/(1 + q^2), 2 q / (1 + q^2)) \in \mathbb{S}^1 \cap \mathbb{Q}^2$ specifies $8$ congruent Reuleaux triangles whose vertices lie in $\mathbb{Q}(\sqrt{3})^2$: the central body $F_0$ with vertices $(s_x - \sqrt{3}/3, 0)$ and $(s_x + \sqrt{3}/6, \pm 1/2)$ (containing $(0, 0) \in G$), four peripheral bodies $F_1, \ldots, F_4$ with apex $a_{i-1}$ and opposite vertices $a_{i-1} + \frac{\sqrt{3}}{2} u(q_{i-1}) \pm \frac{1}{2}(-u_y(q_{i-1}), u_x(q_{i-1}))$, and three reflected peripheral bodies $F_5, F_6, F_7$ with apex $(a_{8-i, x}, -a_{8-i, y})$ and axis $u(-q_{8-i})$. Table~\ref{tab:4} defines the four templates $T_1, \ldots, T_4$ covering $[1 - 1/\sqrt{3}, 1/2]$.
+
+\begin{table}[ht]
+\centering
+\caption{Four symmetric rational templates of $8$ congruent Reuleaux triangles covering $r \in [1 - 1/\sqrt{3}, 1/2]$.}\label{tab:4}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lllc}
+\hline
+Template and regime & $s_x$; slopes $(q_0, q_1, q_2, q_3)$ & Upper apices $a_0, a_1, a_2, a_3$ & Min margin \\
+\hline
+$T_1$: $[1 - \tfrac{1}{\sqrt{3}}, 0.438]$ & $-0.0502$; $(0, 0.567, 1.054, 5.111)$ & $(0.5612, 0)$, $(0.3749, 0.2164)$, & $+0.002789$ \\
+ & & $(-0.1362, 0.4454)$, $(-0.3340, 0.3242)$ & \\
+$T_2$: $(0.438, 0.450]$ & $-0.0414$; $(0, 0.574, 1.054, 5.083)$ & $(0.5492, 0)$, $(0.3837, 0.2204)$, & $+0.003316$ \\
+ & & $(-0.1340, 0.4381)$, $(-0.3340, 0.3190)$ & \\
+$T_3$: $(0.450, 0.461)$ & $-0.0377$; $(0, 0.582, 1.054, 5.052)$ & $(0.5382, 0)$, $(0.3906, 0.2255)$, & $+0.004494$ \\
+ & & $(-0.1338, 0.4378)$, $(-0.3361, 0.3154)$ & \\
+$T_4$: $[0.461, 1/2]$ & $-0.0420$; $(0, 0.503, 1.130, 4.746)$ & $(0.4602, 0)$, $(0.3393, 0.3109)$, & $+0.003172$ \\
+ & & $(-0.0799, 0.4532)$, $(-0.3294, 0.3214)$ & \\
+\hline
+\end{tabular}
+\end{table}
+
+\emph{Strict pairwise disjointness.} Writing $v_{i, 0}, v_{i, 1}, v_{i, 2}$ for the vertices of $F_i$ and $m_j := \frac{1}{4} v_{j, 1} + \frac{3}{4} v_{j, 2}$, $m_j' := \frac{3}{4} v_{j, 1} + \frac{1}{4} v_{j, 2}$ for the opposite-edge quarter points, every $x \in F_j$ obeys $\|x - v_{j, s}\| \le 1$ and $\|x - m_j\|^2 = \frac{1}{4}\|x - v_{j, 1}\|^2 + \frac{3}{4}\|x - v_{j, 2}\|^2 - \frac{3}{16}\|v_{j, 1} - v_{j, 2}\|^2 \le \frac{13}{16} < (0.9014)^2$ (and likewise for $m_j'$). Hence either $\|v_{i, s} - v_{j, s'}\|^2 > 4$ or $\|v_{i, 1} - m_j\|^2 > (1.9014)^2$ or $\|v_{i, 2} - m_j'\|^2 > (1.9014)^2$ implies $F_i \cap F_j = \varnothing$. Exact rational arithmetic over $\mathbb{Q}(\sqrt{3})$ with $1.7320508 < \sqrt{3} < 1.7320509$ certifies all $28$ pairs in each of $T_1, \ldots, T_4$ with the positive distance margins listed in Table~\ref{tab:4} (all $28$ pairs of $T_1, T_2, T_3$ exceed $2$ directly; $T_4$ uses the quarter-chord condition on adjacent peripheral pairs).
+
+\emph{Universal intersection with $G$.} In every case $(0, 0) \in F_0 \cap G$. On $T_4$ ($r \ge 0.461$), every peripheral apex satisfies $\|a_k\| \le 0.460220 < 0.461 \le r$, so $a_k \in B(0, r) \subset G$. On $T_1, T_2, T_3$ ($r \in [r_1, r_2]$ equal to $[0.422649, 0.438]$, $[0.438, 0.450]$, and $[0.450, 0.461]$), Lemma~\ref{lem:frame} yields $P_0, P_1, P_2 \in G$, and by convexity of $G$ a point $a$ lies in $G$ whenever $\|a - t P\|^2 \le ((1 - t) r)^2$ for some $P \in \{P_0, P_1, P_2\}$ and $t \in (0, 1/2)$: for $k = 0$, $0 < a_{0, x} \le 1 - r_2 \le 1 - r$ puts $a_0$ on $[0, P_0]$; for $k = 1$, $P = P_0$ with $t_1 = 0.24, 0.19, 0.12$ produces a concave quadratic in $r$ (leading coefficient $2 t_1 - 1 < 0$) that is nonpositive on $[r_1, r_2]$; for $k \in \{2, 3\}$ ($a_{k, x} < 0 < a_{k, y}$, taking $P = P_1$ above and $P = P_2$ below), concavity of $c \mapsto a_{k, x} c + a_{k, y} \sqrt{1 - c^2}$ reduces $c \in [c_{\mathrm{lo}}(r), c_{\mathrm{hi}}(r)]$ to the two endpoints $c_{\mathrm{lo}}(r)$ and $c_{\mathrm{hi}}(r)$. Bounding the concave function $(1 - r) c_{\mathrm{lo}}(r) = 1 - r - \frac{1}{2(1 - r)}$ from above by its midpoint tangent and the two concave functions $(1 - r)\sqrt{1 - c_{\mathrm{lo}}(r)^2} = \sqrt{1 - \frac{1}{4(1 - r)^2}}$ and $-(1 - r) c_{\mathrm{hi}}(r) = \sqrt{(1 - r)^2 - 1/4}$ from below by their secants across $[r_1, r_2]$ (while $(1 - r)\sqrt{1 - c_{\mathrm{hi}}(r)^2} = 1/2$ identically) reduces both endpoints to concave quadratics in $r$ of leading coefficient $2 t - 1 < 0$, verified nonpositive on $[r_1, r_2]$ by rational endpoint evaluation (at $t = 0.45, 0.45$ for $T_1$; $t = 0.28, 0.34$ for $T_2$; and $t = 0.23, 0.31$ for $T_3$). Pulling back by $\Phi^{-1}$ yields Theorem~\ref{thm:univ8}.
+\end{proof}
+
+\section{Sharp Planar Upper Bound and Main Corollaries}\label{sec:upper}
+
+\subsection{Blaschke rescaling and exact distance--angle primitives}
+
+\begin{lemma}[Rescaled nine-point system]\label{lem:rescale}
+If $F \subset \mathbb{R}^2$ is bounded with $\mathrm{diam}(F) \le 1$ and $F_0, \ldots, F_8 \in \mathcal{W}_2$ have pairwise disjoint interiors and satisfy $F_i \cap F \ne \varnothing$ for all $i$, then there exist $x_0, \ldots, x_8 \in \mathbb{R}^2$ such that
+\begin{equation}\label{eq:24}
+\|x_i\| \le R_{\mathrm{hi}} := \frac{136603}{100000} \quad (0 \le i \le 8), \qquad 1 \le \|x_i - x_j\| \le D_{\mathrm{hi}} := \frac{254904}{100000} \quad (0 \le i < j \le 8).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Theorem~\ref{thm:jung} to the nonempty set $S := \bigcup_{i=0}^8 (F_i \cap F)$ ($\mathrm{diam}(S) \le 1$) to obtain $O \in \mathbb{R}^2$ with $S \subset B(O, R_2)$ ($R_2 = 1/\sqrt{3}$), and apply Corollary~\ref{cor:jb} to obtain $c_i \in F_i$ with $B(c_i, 1 - R_2) \subset F_i \subset B(c_i, R_2)$ and $\|c_i - c_j\| \ge 2(1 - R_2)$ ($i \ne j$). Picking $y_i \in F_i \cap F$ gives $\|c_i - O\| \le 2 R_2$ and $\|c_i - c_j\| \le 1 + 2 R_2$. Setting $\lambda := (2(1 - R_2))^{-1} = (3 + \sqrt{3})/4$ and $x_i := \lambda (c_i - O)$ gives $\|x_i - x_j\| \ge 1$, $\|x_i\| \le (\sqrt{3} + 1)/2 < 1.36603$, and $\|x_i - x_j\| \le (5 + 3\sqrt{3})/4 < 2.54904$.
+\end{proof}
+
+For nonzero $u, v \in \mathbb{R}^2$, set $\theta(u, v) := \arccos(\langle u, v \rangle / (\|u\|\|v\|)) \in [0, \pi]$. Recall the rational enclosure $3.141592 < \pi < 3.141593$, the Taylor polynomial bounds $C_6(x) := 1 - x^2/2 + x^4/24 - x^6/720 \le \cos x$ and $C_8(x) := C_6(x) + x^8/40320 \ge \cos x$ ($x \ge 0$), and the piecewise polynomial cosine minorant $C(x) := C_6(x)$ for $x \in [0, 3/2]$ and $C(x) := -C_8(3.141592 - x) \le -\cos(\pi - x) = \cos x$ for $x \in (3/2, 3.141592]$. Any finite tuple $w_0, \ldots, w_{M-1} \in \mathbb{R}^2 \setminus \{0\}$ admits a cyclic polar ordering with consecutive directed angles $e_0, \ldots, e_{M-1} \ge 0$ satisfying $\sum_{k=0}^{M-1} e_k = 2\pi$ and $\theta(w_i, w_j) = \min(\mathrm{arc}(i, j), \mathrm{arc}(j, i))$ for all $i \ne j$, where $\mathrm{arc}(i, j)$ sums $e_k$ counterclockwise from $i$ to $j$ and $\mathrm{arc}(i, j) + \mathrm{arc}(j, i) = 2\pi$.
+
+\begin{lemma}[Rational propagation rules and global Bernstein angle bounds]\label{lem:rules}
+Let $u, v \in \mathbb{R}^2 \setminus \{0\}$ with $a = \|u\|$ and $b = \|v\|$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(Box angle lower bound.)} If $0 < a_1 \le a \le a_2$, $0 < b_1 \le b \le b_2$, $\|u - v\| \ge 1$, $\vartheta \in [0, 3.141592]$, and $c = C(\vartheta) \le \cos\vartheta$ satisfies $a_i^2 + b_j^2 - 2 c a_i b_j \le 1$ for all $i, j \in \{1, 2\}$, then $\theta(u, v) \ge \vartheta$.
+\item \textup{(Radial disk exclusion.)} If $0 < a_1 \le a \le a_2$, $\|u - v\| \ge 1$, $\theta(u, v) \le \varphi$, and $r \ge 0$ satisfies $r \le c a_1$ and $a_i^2 + r^2 - 2 c a_i r < 1$ ($i = 1, 2$) with $c = C(\varphi) \ge 0$, then $b \ge r$.
+\item \textup{(Antipodal single-norm cap.)} If $b \ge b_1 > 0$, $\|u - v\| \le D_{\mathrm{hi}}$, $\theta(u, v) \ge \pi - \delta$ with $\delta \in [0, \pi/2)$, and $a_{\mathrm{hi}}^2 + b_1^2 + 2 C_6(\delta) a_{\mathrm{hi}} b_1 > D_{\mathrm{hi}}^2$ ($a_{\mathrm{hi}} \ge 0$), then $a \le a_{\mathrm{hi}}$.
+\item \textup{(Antipodal pair-sum cap.)} If $\|u - v\| \le D_{\mathrm{hi}}$, $\theta(u, v) \ge \pi - \delta$ with $\delta \in [0, \pi/2)$ and $C_6(\delta) > 0$, and $\frac{1 + C_6(\delta)}{2} s^2 > D_{\mathrm{hi}}^2$ ($s \ge 0$), then $a + b \le s$.
+\item \textup{(Capped antipodal-linear bound.)} For both pairs $(a_0, A) = (0.72, 1.6815)$ and $(a_0, A) = (0.80, 1.6860)$, with $\kappa := 1.1829$, whenever $a, b \in [a_0, R_{\mathrm{hi}}]$ and $\|u - v\| \ge 1$,
+\begin{equation}\label{eq:25}
+\theta(u, v) \ge A - 0.35\,\bigl(\max(a, \kappa) + \max(b, \kappa)\bigr),
+\end{equation}
+and if $a + b \le s$ with $a, b \le R_{\mathrm{hi}}$ then $\max(a, \kappa) + \max(b, \kappa) \le \max(s, \kappa + R_{\mathrm{hi}}) = \max(s, 2.54893)$.
+\item \textup{(Small-pair linear bound.)} Whenever $a, b \in [0.455, 0.65]$ and $\|u - v\| \ge 1$,
+\begin{equation}\label{eq:26}
+\theta(u, v) + 3(a + b) \ge 5.545.
+\end{equation}
+\item \textup{(Small--large concave quadratic bound.)} Whenever $t \in [0, 1]$, $a = 0.455 + 0.195\, t$, $b \in [0.65, R_{\mathrm{hi}}]$, and $\|u - v\| \ge 1$,
+\begin{equation}\label{eq:27}
+\theta(u, v) \ge \phi(t) := 0.5290 + 0.2297\, t + 0.075\, t(1 - t).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items (1)--(4) follow directly from $\|u - v\|^2 = a^2 + b^2 - 2 a b \cos\theta(u, v)$, separate strict convexity of $a^2 + b^2 - 2 c a b$ in $a$ and $b$, the identity $a^2 + b^2 + 2 c a b = \frac{1 + c}{2}(a + b)^2 + \frac{1 - c}{2}(a - b)^2$, and $\cos(\pi - \delta) = -\cos\delta \le -C_6(\delta)$. For (5), set $\widetilde{a} = \max(a, \kappa)$, $\widetilde{b} = \max(b, \kappa)$, and $\vartheta = A - 0.35(\widetilde{a} + \widetilde{b}) \in [0.72, 0.86]$; replacing $\cos\vartheta$ by a rational quadratic minorant $Q_1(\vartheta) \le C_6(\vartheta) \le \cos\vartheta$ on $[0.72, 0.86]$ and using convexity on $a \in [a_0, \widetilde{a}]$ and $b \in [a_0, \widetilde{b}]$ reduces $a^2 + b^2 - 2 Q_1(\vartheta) a b \le 1$ to polynomials on $[\kappa, R_{\mathrm{hi}}]$ and $[\kappa, R_{\mathrm{hi}}]^2$ with strictly positive Bernstein coefficients in $(\widetilde{a} - \kappa, R_{\mathrm{hi}} - \widetilde{a})$ and $(\widetilde{b} - \kappa, R_{\mathrm{hi}} - \widetilde{b})$. For (6), fixing $s = a + b \in [1, 1.30]$ (since $a + b \ge \|u - v\| \ge 1$), using $c = -(1 - y^2/2 + y^4/24) \le \cos(5.545 - 3 s)$ with $y = 3.141592 - (5.545 - 3 s) \in [0, 3/2]$ (so $1 + c \ge 0$), and noting that $s^2 - 2(1 + c) a b$ is maximized at the endpoints of $a \in [\max(0.455, s - 0.65), \min(0.65, s - 0.455)]$ reduces $a^2 + b^2 - 2 c a b \le 1$ to three univariate positive-Bernstein identities on $[1, 1.105]$, $[1.105, 1.20]$, and $[1.20, 1.30]$. For (7), convexity in $b \in [0.65, R_{\mathrm{hi}}]$ reduces to the two endpoints $b = 0.65$ and $b = R_{\mathrm{hi}}$, each having strictly positive Bernstein expansion in $(t, 1 - t)$ on $[0, 1]$.
+\end{proof}
+
+\subsection{The seven-subcase exclusion and completion of Theorem~\ref{thm:dim2}}
+
+\begin{theorem}[Exclusion of nine rescaled planar centers]\label{thm:no9}
+No nine points $x_0, \ldots, x_8 \in \mathbb{R}^2$ satisfy~\eqref{eq:24}.
+\end{theorem}
+
+\begin{proof}
+Assume $x_0, \ldots, x_8$ satisfy~\eqref{eq:24} and sort their norms as $0 \le s_0 \le s_1 \le \ldots \le s_8 \le R_{\mathrm{hi}}$ with $s_k = \|y_k\|$. Since $\|y_1 - y_0\| \ge 1$, $s_1 \ge 1 - s_0 > 0$. Whenever $s_0 > 0$, arrange $y_0, \ldots, y_8$ in cyclic polar order $w_0, \ldots, w_8$ with $w_0 = y_0$ and consecutive angles $e_0, \ldots, e_8 \ge 0$ summing to $2\pi < 6.283186$. Direct evaluation of Lemma~\ref{lem:rules}(1) yields the base angle lower bounds (for $\|u - v\| \ge 1$)
+\begin{equation}\label{eq:28}
+\theta(u, v) \ge 0.7001 \ ([0.57, R_{\mathrm{hi}}]^2), \quad 0.7494 \ ([0.65, R_{\mathrm{hi}}]^2), \quad 0.5291 \ ([0.455, 0.65] \times [0.65, R_{\mathrm{hi}}]),
+\end{equation}
+together with $\theta(u, v) \ge 1.9186$ on $[0.455, 0.57] \times [0.455, 0.65]$, $\theta(u, v) \ge 1.755$ on $[0.455, 0.65]^2$, $\theta(u, v) \ge 2.0032$ on $[0.28, 0.455] \times [0.545, 0.72]$, $\theta(u, v) \ge 1.5352$ on $[0.545, 0.72]^2$, and $\theta(u, v) \ge 0.6743$ on $[0.545, 0.72] \times [0.72, R_{\mathrm{hi}}]$. We exhaust seven subcases (Table~\ref{tab:5}).
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case 1 ($s_0 \ge 0.57$).} All $9$ edges satisfy $e_k \ge 0.7001$, so $2\pi \ge 9(0.7001) = 6.3009 > 2\pi$.
+
+\item \emph{Case 2a ($0.455 \le s_0 < 0.57$, $s_1 \ge 0.65$).} We have $e_8, e_0 \ge 0.5291$ and $e_k \ge 0.7494$ for $1 \le k \le 7$, giving $2\pi \ge 2(0.5291) + 7(0.7494) = 6.3040 > 2\pi$.
+
+\item \emph{Case 2b ($0.455 \le s_0 < 0.57$, $s_1 < 0.65 \le s_2$).} Reflecting if needed, the second small vertex is $w_m$ with $m \in \{1, 2, 3, 4\}$ and $s_0 + s_1 \ge 1$. For $m \in \{1, 2\}$, $\mathrm{arc}(0, m) \ge 1.9186$ and $\mathrm{arc}(m, 0) \ge 2(0.5291) + 5(0.7494)$, totaling $6.7238 > 2\pi$. For $m \in \{3, 4\}$, cover $\{(s_0, s_1) \in [0.455, 0.57] \times [0.455, 0.65] : s_0 \le s_1,\ s_0 + s_1 \ge 1\}$ by $[0.455, 0.5037] \times [0.4963, 0.5525]$, $[0.5037, 0.5525]^2$, and $[0.455, 0.57] \times [0.5525, 0.65]$; on each of the $6$ resulting $(s_0, s_1, m)$ boxes, iterating the monotone interval rules of Lemma~\ref{lem:rules}(1)--(5) drives $\sum_{k=0}^8 e_k > 6.283186 > 2\pi$ (or forces an empty radial interval $l_j > u_j$).
+
+\item \emph{Case 2c ($0.455 \le s_0 < 0.57$, $s_2 < 0.65$).} First $s_3 \ge 0.65$, since four vertices in $[0.455, 0.65]$ would yield four disjoint arcs summing to at least $4(1.75) = 7 > 2\pi$. The three small vertices $w_0, w_a, w_b$ ($0 < a < b < 9$) are pairwise non-adjacent: otherwise some edge $e_{k_0} \ge 1.755$, two distinct edges $e_{k_1}, e_{k_2}$ with $k_1, k_2 \notin \{0, a, b, 8, a - 1, b - 1\}$ satisfy $e_{k_1}, e_{k_2} \ge 0.7494$ (as $|\{0, a, b, 8, a - 1, b - 1\}| \le 5$), and the other $6$ edges are at least $0.5291$, giving $2\pi \ge 1.755 + 2(0.7494) + 6(0.5291) = 6.4284 > 2\pi$. Summing~\eqref{eq:26} over the three pairs $(w_0, w_a), (w_a, w_b), (w_b, w_0)$ gives $2\pi \ge 3(5.545) - 6(\|w_0\| + \|w_a\| + \|w_b\|)$, so writing $\|w_0\|, \|w_a\|, \|w_b\| = 0.455 + 0.195\, t_j$ ($t_j \in [0, 1]$) and $T := t_0 + t_1 + t_2$ forces $T \ge 1.8477$. By non-adjacency and~\eqref{eq:27}, $2\pi \ge 3(0.7494) + 2(\phi(t_0) + \phi(t_1) + \phi(t_2))$. Applying the symmetric identity
+\begin{equation}\label{eq:29}
+\sum_{j=0}^2 t_j(1 - t_j) - (T - 1)(2 - T) = 2\bigl((1 - t_0)(1 - t_1)(1 - t_2) + t_0 t_1 t_2\bigr) \ge 0 \qquad (t_j \in [0, 1])
+\end{equation}
+yields $2\pi \ge 3(0.7494) + 6(0.5290) + 0.4594\, T + 0.15(T - 1)(2 - T) \ge 6.290399 > 2\pi$ for all $T \in [1.8477, 3]$.
+
+\item \emph{Case 3a ($s_0 < 0.455$, $s_1 \ge 0.72$, including $s_0 = 0$).} Drop $y_0$ and order $y_1, \ldots, y_8$ cyclically as $u_0, \ldots, u_7$ with consecutive angles $e_0', \ldots, e_7'$ summing to $2\pi$. Since every $e_k' \ge 0.7494$, each antipodal pair $(u_k, u_{k+4})$ ($0 \le k \le 3$) satisfies $\theta(u_k, u_{k+4}) \ge 4(0.7494) = 2.9976 > 3.141592 - 0.144$, hence $\|u_k\| + \|u_{k+4}\| \le 2.5557$ by Lemma~\ref{lem:rules}(4) and $\max(\|u_k\|, \kappa) + \max(\|u_{k+4}\|, \kappa) \le 2.5557$. Summing~\eqref{eq:25} with $(a_0, A) = (0.72, 1.6815)$ over all $8$ edges gives $2\pi \ge 8(1.6815) - 2.8(2.5557) = 6.29604 > 2\pi$.
+
+\item \emph{Case 3b ($s_0 < 0.455$, $s_1 < 0.72 \le s_2$).} Here $s_0 \ge 1 - s_1 > 0.28$ and $s_1 \ge 1 - s_0 > 0.545$. With the second small vertex at $w_m$ ($m \in \{1, 2, 3, 4\}$), cases $m \in \{1, 2\}$ give $2\pi \ge 2.0032 + 0.6743 + 5(0.7494) = 6.4245 > 2\pi$. Case $m = 3$ closes on the two intervals $s_1 \in [0.545, 0.65]$ and $s_1 \in [0.65, 0.72]$ by propagation via Lemma~\ref{lem:rules}(1)--(5). Case $m = 4$ partitions the region $\{(s_0, s_1) \in [0.28, 0.455] \times [0.545, 0.72] : s_0 + s_1 \ge 1\}$ into the $7$ rectangles $[0.4112,\allowbreak 0.455] \times\allowbreak [0.545,\allowbreak 0.5888]$, $[0.3675,\allowbreak 0.4112] \times\allowbreak [0.5888,\allowbreak 0.6325]$, $[0.4112,\allowbreak 0.455] \times\allowbreak [0.5888,\allowbreak 0.6325]$, $[0.3456,\allowbreak 0.3675] \times\allowbreak [0.6325,\allowbreak 0.6544]$, $[0.3238,\allowbreak 0.3675] \times\allowbreak [0.6544,\allowbreak 0.6762]$, $[0.28,\allowbreak 0.3675] \times\allowbreak [0.6762,\allowbreak 0.72]$, and $[0.3675,\allowbreak 0.455] \times\allowbreak [0.6325,\allowbreak 0.72]$, with a $5$-way split across the breakpoints $0, 0.30, 0.56, 0.74, 0.84, 2\pi$ for $e_0$ on the second and fourth rectangles ($15$ leaves total). Iterating Lemma~\ref{lem:rules}(1)--(5) eliminates $3$ leaves by empty radial intervals ($l_1 > u_1$) and $7$ leaves with $\sum_{k=0}^8 e_k > 6.283186 > 2\pi$; on each of the remaining $5$ leaves, Lemma~\ref{lem:rules}(5) bounds $e_1 + e_2 + e_5 + e_6$ from below and a $4$-way split of $\|w_3\|$ (with $\|w_7\| \le s_{37} - \|w_3\|$) and of $\|w_1\|$ (with $\|w_5\| \le s_{15} - \|w_1\|$ and $e_8 + e_0 \ge \theta(w_8, w_1)$) bounds $e_3 + e_7$ and $(e_8 + e_0) + e_4$, yielding $\sum_{k=0}^8 e_k \ge 6.28432 > 2\pi$.
+
+\item \emph{Case 3c ($s_0 < 0.455$, $s_2 < 0.72$).} Again $s_0 > 0.28$ and $s_1, s_2 > 0.545$, and $s_3 \ge 0.72$ because four vertices below $0.72$ give $2\pi \ge 2(2.0032) + 2(1.5352) = 7.0768 > 2\pi$. Placing the two $[0.545, 0.72]$ vertices at $w_a, w_b$ with $1 \le a < b \le 8$ and $a + b \le 9$ (by reflection), $13$ of the $16$ pairs exceed $6.4609 > 2\pi$ directly from the base chord and edge bounds, and each of $(a, b) \in \{(2, 5), (3, 5), (3, 6)\}$ closes in a single unsplit propagation pass from Lemma~\ref{lem:rules}(1)--(4) (an empty radial interval on $\|w_8\|$ for $(2, 5)$ and $\sum_{k=0}^8 e_k > 6.283186 > 2\pi$ for $(3, 5)$ and $(3, 6)$).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the seven-subcase exclusion of nine rescaled planar centers in Theorem~\ref{thm:no9}.}\label{tab:5}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lllc}
+\hline
+Subcase & Sorted-norm regime & Closure mechanism & Certified sum \\
+\hline
+Case 1 & $s_0 \ge 0.57$ & Direct $9$-edge box sum & $\ge 6.3009$ \\
+Case 2a & $0.455 \le s_0 < 0.57$, $s_1 \ge 0.65$ & Direct $2 + 7$ edge sum & $\ge 6.3040$ \\
+Case 2b & $0.455 \le s_0 < 0.57$, $s_1 < 0.65 \le s_2$ & Direct ($m \le 2$); $6$ boxes ($m = 3, 4$) & $> 6.283186$ \\
+Case 2c & $0.455 \le s_0 < 0.57$, $s_2 < 0.65$ & Bounds~\eqref{eq:26}--\eqref{eq:27} and identity~\eqref{eq:29} & $\ge 6.290399$ \\
+Case 3a & $s_0 < 0.455$, $s_1 \ge 0.72$ (incl.\ $s_0 = 0$) & Drop $y_0$; antipodal $8$-ring via~\eqref{eq:25} & $\ge 6.29604$ \\
+Case 3b & $s_0 < 0.455$, $s_1 < 0.72 \le s_2$ & Direct ($m \le 2$); $2 + 15$ leaves ($m = 3, 4$) & $> 6.283186$ \\
+Case 3c & $s_0 < 0.455$, $s_2 < 0.72$ & Direct ($13$ pairs); $(2, 5), (3, 5), (3, 6)$ & $> 6.283186$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:dim2}]
+Lemma~\ref{lem:rescale} and Theorem~\ref{thm:no9} give Theorem~\ref{thm:dim2}(1). For every $F \in \mathcal{W}_2$, combining Theorem~\ref{thm:univ8} ($N_F(2) \ge 8$) and Lemma~\ref{lem:diam} ($\mathrm{diam}(F) = 1$) with Theorem~\ref{thm:dim2}(1) ($N^{\mathrm{int}}(2) \le 8$) and~\eqref{eq:7} yields $8 \le N_F(2) \le N(2) \le N^{\mathrm{int}}(2) \le 8$, proving Theorem~\ref{thm:dim2}(2) (with Proposition~\ref{prop:hept} giving the symmetric realization around $\mathcal{P}_3$). Finally, for every $F \in \mathcal{W}_2$, Proposition~\ref{prop:ext7} gives $N_F^{\mathrm{ext,strict}}(2) \ge 7$, while adjoining $F_0 := F$ to any exterior interior-disjoint family $F_1, \ldots, F_n \in \mathcal{W}_2$ around $F$ yields $n + 1 \le 8$ by Theorem~\ref{thm:dim2}(1) and hence $N_F^{\mathrm{ext}}(2) \le 7$ (recovering I.~Hortob\'agyi \cite{Hor76}, sharpening J.~Schopp \cite{Scho70}), so $N_F^{\mathrm{ext}}(2) = N_F^{\mathrm{ext,strict}}(2) = 7$.
+\end{proof}
+
+\section{Declaration Index}\label{sec:index}
+
+All definitions, auxiliary lemmas, exact polynomial and interval certificates, and main theorems of Sections~\ref{sec:found}--\ref{sec:upper} have been formalized and mechanically verified from first principles in the module \texttt{Mathoverflow483655}, with no unproved assumptions or additional hypotheses beyond standard classical foundations. Below are the exact, strictly ascending declaration anchors for all $22$ public definitions and abbreviations and all $28$ public theorems:
+{\raggedright
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Public definitions and canonical bodies:} \texttt{Space} (\leandecl{54}), \texttt{IsConstant\allowbreak WidthOne} (\leandecl{59}), \texttt{IsDisjoint\allowbreak Touching} (\leandecl{65}), \texttt{IsInterior\allowbreak Disjoint\allowbreak Touching} (\leandecl{72}), \texttt{IsExterior\allowbreak Touching} (\leandecl{80}), \texttt{IsStrict\allowbreak Exterior\allowbreak Touching} (\leandecl{85}), \texttt{AreCongruent} (\leandecl{89}), \texttt{admissible\allowbreak Counts} (\leandecl{94}), \texttt{admissible\allowbreak CountsOf} (\leandecl{100}), \texttt{interior\allowbreak Admissible\allowbreak Counts} (\leandecl{105}), \texttt{exterior\allowbreak CountsOf} (\leandecl{111}), \texttt{strict\allowbreak Exterior\allowbreak CountsOf} (\leandecl{116}), \texttt{maxDisjoint\allowbreak Touching} (\leandecl{121}), \texttt{maxDisjoint\allowbreak TouchingOf} (\leandecl{126}), \texttt{maxInterior\allowbreak Disjoint\allowbreak Touching} (\leandecl{131}), \texttt{maxExterior\allowbreak TouchingOf} (\leandecl{136}), \texttt{maxStrict\allowbreak Exterior\allowbreak TouchingOf} (\leandecl{141}), \texttt{jungRadius} (\leandecl{145}), \texttt{planePoint} (\leandecl{149}), \texttt{reuleaux\allowbreak Triangle} (\leandecl{154}), \texttt{reuleaux\allowbreak Polygon} (\leandecl{161}), and \texttt{revolved\allowbreak Reuleaux} (\leandecl{171}).
+\item \emph{Constant-width foundations and Jung--Blaschke duality (Section~\ref{sec:found}):} \texttt{isConstant\allowbreak WidthOne\_\allowbreak iff\_\allowbreak support} (\leandecl{210}, Proposition~\ref{prop:support}), \texttt{isConstant\allowbreak WidthOne\_\allowbreak closedBall} (\leandecl{399}, Proposition~\ref{prop:support}), \texttt{jung\_\allowbreak enclosing\_\allowbreak ball} (\leandecl{596}, Theorem~\ref{thm:jung}), \texttt{constant\allowbreak WidthOne\_\allowbreak inradius\_\allowbreak ge} (\leandecl{1075}, Lemma~\ref{lem:inball} and Corollary~\ref{cor:jb}), and \texttt{isConstant\allowbreak WidthOne\_\allowbreak diam\_\allowbreak and\_\allowbreak interior} (\leandecl{1101}, Lemma~\ref{lem:diam} and Corollary~\ref{cor:jb}).
+\item \emph{One-dimensional classification (Section~\ref{sec:dim1}, Theorem~\ref{thm:dim1}):} \texttt{isConstant\allowbreak WidthOne\_\allowbreak one\_\allowbreak iff} (\leandecl{1124}), \texttt{maxDisjoint\allowbreak TouchingOf\_\allowbreak one} (\leandecl{1229}), \texttt{maxDisjoint\allowbreak Touching\_\allowbreak one} (\leandecl{1237}), and \texttt{maxInterior\allowbreak Disjoint\allowbreak Touching\_\allowbreak one} (\leandecl{1247}).
+\item \emph{High-dimensional bounds, revolved Reuleaux bodies, and dimension three (Section~\ref{sec:highd}, Theorem~\ref{thm:highd}):} \texttt{admissible\allowbreak Counts\_\allowbreak bddAbove} (\leandecl{1403}), \texttt{maxDisjoint\allowbreak Touching\_\allowbreak le\_\allowbreak exp} (\leandecl{1425}, Theorem~\ref{thm:highd}(1)), \texttt{isConstant\allowbreak WidthOne\_\allowbreak revolved\allowbreak Reuleaux} (\leandecl{1758}, Proposition~\ref{prop:rev}), \texttt{maxDisjoint\allowbreak Touching\_\allowbreak ge\_\allowbreak exp} (\leandecl{2303}, Theorem~\ref{thm:highd}(2)), \texttt{maxStrict\allowbreak Exterior\allowbreak TouchingOf\_\allowbreak ge\_\allowbreak exp} (\leandecl{2404}, Theorem~\ref{thm:highd}(3)), and \texttt{maxDisjoint\allowbreak Touching\_\allowbreak three\_\allowbreak ge\_\allowbreak twenty} (\leandecl{2595}, Theorem~\ref{thm:highd}(4)).
+\item \emph{Planar Reuleaux polygons, universal strict exterior touching, and disk hierarchy (Section~\ref{sec:poly}):} \texttt{isConstant\allowbreak WidthOne\_\allowbreak reuleaux\allowbreak Triangle} (\leandecl{3172}), \texttt{isConstant\allowbreak WidthOne\_\allowbreak reuleaux\allowbreak Polygon} (\leandecl{3179}, Proposition~\ref{prop:rpoly}), \texttt{reuleaux\allowbreak Heptagon\_\allowbreak eight\_\allowbreak disjoint\allowbreak Touching} (\leandecl{3593}, Proposition~\ref{prop:hept}), \texttt{universal\_\allowbreak seven\_\allowbreak strict\allowbreak Exterior\_\allowbreak reuleaux} (\leandecl{3757}, Proposition~\ref{prop:ext7}), and \texttt{euclidean\allowbreak Disk\_\allowbreak touching\_\allowbreak bounds} (\leandecl{3919}, Proposition~\ref{prop:disks}).
+\item \emph{Universal planar invariance via four Reuleaux templates (Section~\ref{sec:univ8}):} \texttt{universal\_\allowbreak eight\_\allowbreak congruent\_\allowbreak reuleaux\_\allowbreak touching} (\leandecl{5243}, Lemma~\ref{lem:frame} and Theorem~\ref{thm:univ8}).
+\item \emph{Sharp planar upper bound and main theorems (Section~\ref{sec:upper}, Theorem~\ref{thm:dim2}):} \texttt{planar\_\allowbreak interior\allowbreak Disjoint\_\allowbreak le\_\allowbreak eight} (\leandecl{8619}, Theorem~\ref{thm:dim2}(1) and Theorem~\ref{thm:no9}), \texttt{maxDisjoint\allowbreak Touching\_\allowbreak two} (\leandecl{8714}, Theorem~\ref{thm:dim2}(2)), \texttt{maxInterior\allowbreak Disjoint\allowbreak Touching\_\allowbreak two} (\leandecl{8727}, Theorem~\ref{thm:dim2}(2)), \texttt{maxDisjoint\allowbreak TouchingOf\_\allowbreak two} (\leandecl{8741}, Theorem~\ref{thm:dim2}(2)), \texttt{maxExterior\allowbreak TouchingOf\_\allowbreak two} (\leandecl{8757}, Theorem~\ref{thm:dim2}(3)), \texttt{maxStrict\allowbreak Exterior\allowbreak TouchingOf\_\allowbreak two} (\leandecl{8780}, Theorem~\ref{thm:dim2}(3)), and \texttt{disjoint\_\allowbreak touching\_\allowbreak constant\_\allowbreak width\_\allowbreak summary} (\leandecl{8799}, combined statement of Theorems~\ref{thm:dim1}, \ref{thm:dim2}, and~\ref{thm:highd}).
+\end{itemize}
+\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABNPR25}
+A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, and D.~Radchenko, \emph{Small volume bodies of constant width}, Int.\ Math.\ Res.\ Not.\ IMRN 2025 (2025), no.~4, rnaf020. \url{https://doi.org/10.1093/imrn/rnaf020}
+
+\bibitem{BE51}
+P.~Bateman and P.~Erd\H{o}s, \emph{Geometrical extrema suggested by a lemma of Besicovitch}, Amer.\ Math.\ Monthly 58 (1951), no.~5, 306--314. \url{https://doi.org/10.1080/00029890.1951.11999682}
+
+\bibitem{Bla15}
+W.~Blaschke, \emph{Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts}, Math.\ Ann.\ 76 (1915), no.~4, 504--513. \url{https://doi.org/10.1007/BF01458221}
+
+\bibitem{BF34}
+T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934. \url{https://doi.org/10.1007/978-3-642-47404-0}
+
+\bibitem{BMP05}
+P.~Brass, W.~Moser, and J.~Pach, \emph{Research Problems in Discrete Geometry}, Springer, New York, 2005. \url{https://doi.org/10.1007/0-387-29929-7}
+
+\bibitem{FT67}
+L.~Fejes T\'oth, \emph{On the number of equal discs that can touch another of the same kind}, Studia Sci.\ Math.\ Hungar.\ 2 (1967), 363--367.
+
+\bibitem{Gum24}
+Gumby, \emph{Disjoint touching bodies of constant width}, MathOverflow question 483655, December 5, 2024. \url{https://mathoverflow.net/questions/483655}
+
+\bibitem{Hor76}
+I.~Hortob\'agyi, \emph{\"Uber die Anzahl der Scheiben konstanter Breite, die eine gegebene Scheibe konstanter Breite ber\"uhren}, Ann.\ Univ.\ Sci.\ Budapest.\ E\"otv\"os Sect.\ Math.\ 19 (1976), 45--48 (1977).
+
+\bibitem{Jun01}
+H.~Jung, \emph{Ueber die kleinste Kugel, die eine r\"aumliche Figur einschliesst}, J.~Reine Angew.\ Math.\ 123 (1901), 241--257. \url{https://doi.org/10.1515/crll.1901.123.241}
+
+\bibitem{KL78}
+G.~A.~Kabatianskii and V.~I.~Levenshtein, \emph{Bounds for packings on a sphere and in space}, Problemy Peredachi Informatsii 14 (1978), no.~1, 3--25; English transl., Problems Inform.\ Transmission 14 (1978), no.~1, 1--17.
+
+\bibitem{MMO19}
+H.~Martini, L.~Montejano, and D.~Oliveros, \emph{Bodies of Constant Width: An Introduction to Convex Geometry with Applications}, Birkh\"auser/Springer, Cham, 2019. \url{https://doi.org/10.1007/978-3-030-03868-7}
+
+\bibitem{Scho70}
+J.~Schopp, \emph{\"Uber die Newtonsche Zahl einer Scheibe konstanter Breite}, Studia Sci.\ Math.\ Hungar.\ 5 (1970), 475--478.
+
+\bibitem{Schr88}
+O.~Schramm, \emph{Illuminating sets of constant width}, Mathematika 35 (1988), no.~2, 180--189. \url{https://doi.org/10.1112/S0025579300015175}
+
+\bibitem{Tal98}
+I.~Talata, \emph{Exponential lower bound for the translative kissing numbers of $d$-dimensional convex bodies}, Discrete Comput.\ Geom.\ 19 (1998), no.~3, 447--455. \url{https://doi.org/10.1007/PL00009362}
+
+\bibitem{Zon98}
+C.~Zong, \emph{The kissing numbers of convex bodies---a brief survey}, Bull.\ London Math.\ Soc.\ 30 (1998), no.~1, 1--10. \url{https://doi.org/10.1112/S0024609397003408}
+
+\end{thebibliography}
+
+\end{document}
